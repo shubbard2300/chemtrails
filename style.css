@@ -351,6 +351,8 @@ h2 {
 .nowshowing { background: var(--ink); }
 .ns-grid { display: grid; grid-template-columns: minmax(280px, 7fr) 5fr; gap: clamp(28px, 5vw, 72px); align-items: center; max-width: 1320px; margin: 0 auto; }
 .ns-grid + .ns-grid { margin-top: clamp(56px, 8vw, 112px); }
+/* stagger: every second card puts the text left, the poster right (DOM order stays poster first) */
+@media (min-width: 901px) { .ns-grid:nth-child(even) { grid-template-columns: 5fr minmax(280px, 7fr); } .ns-grid:nth-child(even) .ns-poster { order: 2; } }
 .ns-poster {
   position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; padding: 0; overflow: hidden;
   background: var(--ink-2); border: 6px solid var(--bone); box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55); cursor: pointer;
