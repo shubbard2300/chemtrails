@@ -49,8 +49,7 @@
   $$("[data-rec]").forEach((el) => {
     const slug = el.dataset.rec;
     if (!el.dataset.sc) return;
-    // set order, not page order: the singles grid is shuffled on load, data-i is each card's set index
-    const rows = $$(".tracks li, .single[data-i]", el).sort((a, b) => (a.dataset.i ?? 0) - (b.dataset.i ?? 0));
+    const rows = $$(".tracks li", el);
     recs[slug] = { slug, el, sc: el.dataset.sc, title: el.dataset.title, art: el.dataset.art, rows, widget: null, ready: false, pending: null, idx: -1, dur: 0 };
     order.push(slug);
   });
@@ -186,10 +185,10 @@
   }
 
   document.addEventListener("click", (e) => {
-    const row = e.target.closest(".tracks button[data-i], .single[data-i]");
+    const row = e.target.closest(".tracks button[data-i]");
     if (row) {
       const rec = row.closest("[data-rec]");
-      const i = +(row.dataset.i ?? [...row.closest("ol").children].indexOf(row.parentElement));
+      const i = +row.dataset.i;
       const r = recs[rec.dataset.rec];
       if (r && r === cur && i === r.idx) r.widget.toggle();
       else playTrack(rec.dataset.rec, i);
@@ -231,29 +230,6 @@
   };
   if (document.readyState === "complete") preload();
   else addEventListener("load", preload);
-
-  // ---------- singles shelf: first two rows, the rest on demand (every card stays in the HTML) ----------
-  // shuffle the cards on every load (Fisher-Yates); playback still follows the set via data-i
-  const grid = $(".single-grid");
-  if (grid) {
-    const cards = $$(":scope > *", grid);
-    for (let i = cards.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [cards[i], cards[j]] = [cards[j], cards[i]];
-    }
-    grid.append(...cards);
-  }
-  const more = $("[data-more]");
-  if (more) {
-    const items = $$(".single-grid > *");
-    items.slice(14).forEach((c) => c.classList.add("is-extra"));
-    more.hidden = false;
-    more.addEventListener("click", () => {
-      items.forEach((c) => c.classList.remove("is-extra"));
-      more.hidden = true;
-      (items[14].querySelector(".single") || items[14]).focus();
-    });
-  }
 
   // ---------- share: the native sheet where there is one, else copy the link ----------
   const live = $("#share-live");

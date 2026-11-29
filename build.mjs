@@ -29,12 +29,12 @@ const ICONS = {
 const icon = (href, label, k, extra = "") =>
   `<a href="${href}" target="_blank" rel="noopener" aria-label="${label}" title="${label}"${extra}><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="${ICONS[k]}"/></svg></a>`;
 const GA = "G-CT6DLJGNE0";
-const { records, singles } = JSON.parse(readFileSync(join(ROOT, "content/records.json"), "utf8"));
+const { records } = JSON.parse(readFileSync(join(ROOT, "content/records.json"), "utf8"));
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const hash = (f) => createHash("md5").update(readFileSync(join(ROOT, f))).digest("hex").slice(0, 8);
 const V = { css: hash("style.css"), js: hash("site.js") };
-const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"];
+const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"];
 const today = new Date().toISOString().slice(0, 10);
 const scTrack = (p) => `https://soundcloud.com${p}`;
 const SHARE_ICON = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -88,7 +88,7 @@ const VIDEOS = [
     title: "Ménage à Bass (Official Music Video)",
     song: "Ménage à Bass",
     by: "Chemtrails",
-    single: true, // on the singles shelf, not a record
+    record: "loose-transmissions",
     duration: "PT3M10S",
     length: "3:10",
     uploaded: "2026-11-25",
@@ -106,7 +106,7 @@ const VIDEOS = [
     title: "Mirror Girl (feat. Maren) (Official Music Video)",
     song: "Mirror Girl",
     by: "Chemtrails",
-    single: true,
+    record: "ete-super-8",
     duration: "PT2M7S",
     length: "2:07",
     uploaded: "2026-11-28",
@@ -124,7 +124,8 @@ const VIDEOS = [
     title: "Matchbook Saint (feat. Zora) (Official Music Video)",
     song: "Matchbook Saint",
     by: "Chemtrails",
-    sc: "/chemtrails/match-book-saint", // a SoundCloud track not on the singles shelf
+    track: "Match Book Saint", // as listed in records.json
+    record: "sous-le-charme",
     duration: "PT6M9S",
     length: "6:09",
     uploaded: "2026-11-29",
@@ -225,16 +226,6 @@ function recPanel(r, i, page = false) {
 </article>`;
 }
 
-const singleCards = singles.tracks
-  .map((t, k) => {
-    const img = `<img src="/${t.art}?v=${hash(t.art)}" alt="" width="320" height="320" loading="lazy" decoding="async">`;
-    const label = `<span class="s-title">${esc(t.title)}</span>${t.genre ? `<span class="s-genre">${esc(t.genre)}</span>` : ""}`;
-    return singles.sc
-      ? `<div class="s-item"><button type="button" class="single" data-i="${k}">${img}${label}</button>${t.sc ? shareBtn(t.title, scTrack(t.sc), " share--card") : ""}</div>`
-      : `<a class="single" href="https://suno.com/song/${t.id}" target="_blank" rel="noopener" data-ev="suno_click">${img}${label}<span class="s-go">Listen on Suno ↗</span></a>`;
-  })
-  .join("");
-
 const SCENE = `
 <div class="scene" aria-hidden="true">
   <div class="layer l-sky" style="--d:.7"></div>
@@ -299,7 +290,6 @@ function layout({ title, description, path, jsonld, body, home = false, ogType =
     <a href="/" class="nav-logo">CHEMTRAILS</a>
     <div class="nav-links">
       <a href="/#video">Video</a>
-      <a href="/#singles">Singles</a>
       <a href="/#records">Records</a>
       <a href="/#signal">The Signal</a>
       <a href="/#about">About</a>
@@ -395,15 +385,6 @@ ${SCENE}
       </div>`).join("")}
     </section>
 
-    <section class="section singles" id="singles"${singles.sc ? ` data-rec="singles" data-sc="${esc(singles.sc)}" data-title="Singles" data-art="/assets/orbitz.webp?v=${hash("assets/orbitz.webp")}"` : ""}>
-      <div class="sec-head">
-        <p class="kicker">Singles</p>
-        <h2>Loose transmissions</h2>
-      </div>
-      <div class="single-grid">${singleCards}</div>
-      <button type="button" class="btn btn-line singles-more" data-more hidden>Show all ${singles.tracks.length} songs</button>
-    </section>
-
     <section class="records" id="records">
       <div class="sec-head">
         <p class="kicker">The records</p>
@@ -462,7 +443,7 @@ ${records.map((r, i) => recPanel(r, i)).join("\n")}
           <dl class="glance">
             <dt>Chemtrails is</dt><dd>a synth-rock music project from Portland, Oregon</dd>
             <dt>Sound</dt><dd>dreamy synth rock, cosmic disco, psychedelic pop, vintage science fiction</dd>
-            <dt>Catalog</dt><dd>${records.length} records (${total} tracks) and ${singles.tracks.length} singles</dd>
+            <dt>Catalog</dt><dd>${records.length} records (${total} tracks)</dd>
             <dt>Newest</dt><dd>the music video for "${esc(VIDEO.song)}" (2026)</dd>
             <dt>Listen</dt><dd><a href="${SC_USER}" target="_blank" rel="noopener">SoundCloud</a>, <a href="${SPOTIFY}" target="_blank" rel="noopener">Spotify</a>, <a href="${APPLE}" target="_blank" rel="noopener">Apple Music</a> and <a href="${YT.channel}" target="_blank" rel="noopener" data-ev="youtube_click">YouTube</a></dd>
             <dt>Follow</dt><dd><a href="${IG}" target="_blank" rel="noopener">Instagram</a> and <a href="${FB}" target="_blank" rel="noopener">Facebook</a></dd>
@@ -479,7 +460,7 @@ ${records.map((r, i) => recPanel(r, i)).join("\n")}
 
 const home = layout({
   title: "Chemtrails: Synth-Rock Band from Portland, Oregon",
-  description: `Chemtrails is a synth-rock band from Portland, Oregon. Watch the music video, stream ${records.length} records and ${singles.tracks.length} singles, and shop the merch.`,
+  description: `Chemtrails is a synth-rock band from Portland, Oregon. Watch the music video, stream ${records.length} records, and shop the merch.`,
   path: "/",
   home: true,
   modal: true,
@@ -525,10 +506,8 @@ records.forEach((r, i) => {
 
 // ---------- video pages ----------
 const videoPages = VIDEOS.map((v) => {
-  const vRecord = v.single || v.sc ? null : records.find((r) => r.slug === v.record); // singles have no record
-  const songUrl = scTrack(v.sc || (v.single
-    ? singles.tracks.find((t) => t.title === (v.track || v.song)).sc
-    : vRecord.tracks.find(([t]) => t === (v.track || v.song))[1])); // `track` when the record lists the title differently
+  const vRecord = records.find((r) => r.slug === v.record);
+  const songUrl = scTrack(vRecord.tracks.find(([t]) => t === (v.track || v.song))[1]); // `track` when the record lists the title differently
   const videoUrl = SITE + v.path;
   const band = v.by === "Chemtrails" ? artist : { "@type": "MusicGroup", name: v.by };
   const videoLd = {
@@ -544,7 +523,7 @@ const videoPages = VIDEOS.map((v) => {
     inLanguage: "en",
     musicBy: band,
     publisher: artist,
-    about: { "@type": "MusicRecording", name: v.song, url: songUrl, byArtist: band, ...(vRecord ? { inAlbum: { "@type": "MusicAlbum", name: vRecord.title, url: `${SITE}/records/${vRecord.slug}/` } } : {}) },
+    about: { "@type": "MusicRecording", name: v.song, url: songUrl, byArtist: band, inAlbum: { "@type": "MusicAlbum", name: vRecord.title, url: `${SITE}/records/${vRecord.slug}/` } },
   };
   const body = `
   <main class="video-page">
@@ -566,7 +545,7 @@ const videoPages = VIDEOS.map((v) => {
             ${v.credits.map(([k, val]) => `<dt>${esc(k)}</dt><dd>${esc(val)}</dd>`).join("\n            ")}
             <dt>Length</dt><dd>${v.length}</dd>
             <dt>Released</dt><dd>2026</dd>
-            <dt>The song</dt><dd>${vRecord ? `<a href="/records/${vRecord.slug}/">${esc(v.song)}</a>, from the record ${esc(vRecord.title)}` : v.sc ? `<a href="${songUrl}" target="_blank" rel="noopener">${esc(v.song)}</a>, a new single on SoundCloud` : `<a href="/#singles">${esc(v.song)}</a>, a single on the Loose Transmissions shelf`}</dd>
+            <dt>The song</dt><dd><a href="/records/${vRecord.slug}/">${esc(v.song)}</a>, from the record ${esc(vRecord.title)}</dd>
             <dt>Made with</dt><dd>${esc(v.madeWith)}</dd>
           </dl>
           <div class="rec-actions">
@@ -610,12 +589,12 @@ writeFileSync(
 
 - Genre: synth-rock, cosmic disco, psychedelic pop, ambient
 - Based in: Portland, Oregon, United States
-- Catalog: ${records.length} records (${total} tracks) and ${singles.tracks.length} singles, streamable on SoundCloud
+- Catalog: ${records.length} records (${total} tracks), streamable on SoundCloud
 - Newest: the music video for "${VIDEO.song}" (2026, ${VIDEO.length})
 
 ## Pages
 
-- [Chemtrails home](${SITE}/): the records, the singles shelf, the video, merch and about
+- [Chemtrails home](${SITE}/): the records, the music videos, merch and about
 ${VIDEOS.map((v) => `- [${v.song} (official music video${v.by === "Chemtrails" ? "" : ", " + v.by})](${SITE}${v.path}): ${v.llms}, ${v.length}, with credits and links to the song`).join("\n")}
 
 ## Records (streamable on the site, hosted on SoundCloud)
@@ -630,7 +609,7 @@ ${records.map((r) => `- [${r.title}](${SITE}/records/${r.slug}/): ${[r.year, r.g
 - [YouTube](${YT.channel}): the music videos
 - [Instagram](${IG}): clips and news
 - [Facebook](${FB}): clips and news
-- [Suno](${SUNO}): singles made with Suno
+- [Suno](${SUNO}): songs made with Suno
 - [Merch](${SHOP}): hoodies, tees and mugs, printed on demand
 - [Tip jar](https://www.paypal.com/ncp/payment/W5HUHU7FYFXY8): support new recordings
 
@@ -647,4 +626,4 @@ for (const html of [home, ...videoPages, ...records.map((r) => readFileSync(join
     if (!/\.\w+$/.test(href) && !known.has(href)) throw new Error(`broken internal link: ${href}`);
   }
 }
-console.log(`built: ${urls.length} pages (incl. ${VIDEOS.length} video pages), ${records.length} records, ${total} tracks, ${singles.tracks.length} singles`);
+console.log(`built: ${urls.length} pages (incl. ${VIDEOS.length} video pages), ${records.length} records, ${total} tracks`);
