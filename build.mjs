@@ -475,7 +475,7 @@ const home = layout({
         alternateName: ["Chemtrails band", "Chemtrails Music"],
         disambiguatingDescription: "A synth-rock music project from Portland, Oregon. Not related to the chemtrail conspiracy theory.",
         image: `${SITE}/assets/avatar.jpeg`,
-        logo: `${SITE}/assets/avatar.jpeg`,
+        logo: `${SITE}/assets/logo.jpeg`,
         description: "A retro-futuristic synth-rock project exploring the strange space between memory, technology, desire, and the unknown. Dreamy synth rock, cosmic disco, psychedelic pop, and vintage science fiction from the Pacific Northwest.",
         genre: ["Synth-Rock", "Ambient", "Cosmic Disco", "Psychedelic Pop"],
         foundingLocation: { "@type": "Place", name: "Portland, Oregon, United States" },
