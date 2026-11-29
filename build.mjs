@@ -119,6 +119,24 @@ const VIDEOS = [
     madeWith: "AI-generated footage, edited by hand. The song was made with Suno.",
   },
   {
+    slug: "matchbook-saint",
+    yt: "r3gXQAN69JQ",
+    title: "Matchbook Saint (feat. Zora) (Official Music Video)",
+    song: "Matchbook Saint",
+    by: "Chemtrails",
+    sc: "/chemtrails/match-book-saint", // a SoundCloud track not on the singles shelf
+    duration: "PT6M9S",
+    length: "6:09",
+    uploaded: "2026-11-29",
+    desc: "Official music video for \"Matchbook Saint\" by Chemtrails (feat. Zora), a synth-rock project from Portland, Oregon. In a New Orleans where magic is real, voodoo priestess and singer Zora Kael works a ritual before her show. At a Mississippi crossroads the Devil, a 1970s revival preacher who is half black panther, offers her a deal: beat his ringer in a guitar battle tonight and her girlfriend Georgia's soul comes back. Lose, and Zora's goes too.",
+    meta: "Official music video for \"Matchbook Saint\" by Chemtrails (feat. Zora). A voodoo singer, a panther-devil preacher, a crossroads deal and a guitar battle for a soul in a magic New Orleans.",
+    llms: "a voodoo singer in a magic New Orleans, a crossroads deal with a panther-devil preacher, and a guitar battle for her girlfriend's soul",
+    alt: "A voodoo priestess in a top hat and a man in a white suit and hat playing electric guitars against each other on a spotlit ballroom stage, a crowd in the foreground, a still from the music video",
+    card: "The music video. A voodoo singer, a panther-devil preacher, a deal at a Mississippi crossroads and a guitar battle for her girlfriend's soul.",
+    credits: [["Music", "Chemtrails"], ["Featuring", "Zora"]],
+    madeWith: "AI-generated footage, edited by hand.",
+  },
+  {
     slug: "our-glass-lake",
     yt: "Sdu90JjIPB0",
     title: "Our Glass Lake - Venus In Spurs (Official Music Video)",
@@ -507,10 +525,10 @@ records.forEach((r, i) => {
 
 // ---------- video pages ----------
 const videoPages = VIDEOS.map((v) => {
-  const vRecord = v.single ? null : records.find((r) => r.slug === v.record); // singles have no record
-  const songUrl = scTrack(v.single
+  const vRecord = v.single || v.sc ? null : records.find((r) => r.slug === v.record); // singles have no record
+  const songUrl = scTrack(v.sc || (v.single
     ? singles.tracks.find((t) => t.title === (v.track || v.song)).sc
-    : vRecord.tracks.find(([t]) => t === (v.track || v.song))[1]); // `track` when the record lists the title differently
+    : vRecord.tracks.find(([t]) => t === (v.track || v.song))[1])); // `track` when the record lists the title differently
   const videoUrl = SITE + v.path;
   const band = v.by === "Chemtrails" ? artist : { "@type": "MusicGroup", name: v.by };
   const videoLd = {
@@ -548,7 +566,7 @@ const videoPages = VIDEOS.map((v) => {
             ${v.credits.map(([k, val]) => `<dt>${esc(k)}</dt><dd>${esc(val)}</dd>`).join("\n            ")}
             <dt>Length</dt><dd>${v.length}</dd>
             <dt>Released</dt><dd>2026</dd>
-            <dt>The song</dt><dd>${vRecord ? `<a href="/records/${vRecord.slug}/">${esc(v.song)}</a>, from the record ${esc(vRecord.title)}` : `<a href="/#singles">${esc(v.song)}</a>, a single on the Loose Transmissions shelf`}</dd>
+            <dt>The song</dt><dd>${vRecord ? `<a href="/records/${vRecord.slug}/">${esc(v.song)}</a>, from the record ${esc(vRecord.title)}` : v.sc ? `<a href="${songUrl}" target="_blank" rel="noopener">${esc(v.song)}</a>, a new single on SoundCloud` : `<a href="/#singles">${esc(v.song)}</a>, a single on the Loose Transmissions shelf`}</dd>
             <dt>Made with</dt><dd>${esc(v.madeWith)}</dd>
           </dl>
           <div class="rec-actions">
