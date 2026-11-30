@@ -116,7 +116,7 @@ const VIDEOS = [
     llms: "a far-future Capri in 1970s colors, where Maren meets her own reflection in negative, sung in Italian",
     alt: "Two young women with long dark hair, one in a camel jacket and one in slate blue, pressing their palms together through a pane of glass at sunset by the sea, a still from the music video",
     card: "The music video. A far-future Capri in 1970s colors, sung in Italian. Maren meets the girl in the glass, and by sundown only one of them walks home.",
-    credits: [["Music", "Chemtrails"], ["Featuring", "Maren"]],
+    credits: [["Music", "Chemtrails"], ["Featuring", "Maren", "maren"]],
     madeWith: "AI-generated footage, edited by hand. The song was made with Suno.",
   },
   {
@@ -135,7 +135,7 @@ const VIDEOS = [
     llms: "a voodoo singer in a magic New Orleans, a crossroads deal with a panther-devil preacher, and a guitar battle for her girlfriend's soul",
     alt: "A voodoo priestess in a top hat and a man in a white suit and hat playing electric guitars against each other on a spotlit ballroom stage, a crowd in the foreground, a still from the music video",
     card: "The music video. A voodoo singer, a panther-devil preacher, a deal at a Mississippi crossroads and a guitar battle for her girlfriend's soul.",
-    credits: [["Music", "Chemtrails"], ["Featuring", "Zora"]],
+    credits: [["Music", "Chemtrails"], ["Featuring", "Zora", "zora-kael"]],
     madeWith: "AI-generated footage, edited by hand.",
   },
   {
@@ -548,7 +548,11 @@ const videoPages = VIDEOS.map((v) => {
         <div class="vp-text">
           <p>${esc(v.desc)}</p>
           <dl class="glance">
-            ${v.credits.map(([k, val]) => `<dt>${esc(k)}</dt><dd>${esc(val)}</dd>`).join("\n            ")}
+            ${v.credits.map(([k, val, bio]) => {
+              // optional third item: a cast.json slug, linking the name to its card on /voices/
+              if (bio && !cast.some((c) => c.slug === bio)) throw new Error(`credits: unknown cast slug ${bio} on ${v.slug}`);
+              return `<dt>${esc(k)}</dt><dd>${bio ? `<a href="/voices/#${bio}">${esc(val)}</a>` : esc(val)}</dd>`;
+            }).join("\n            ")}
             <dt>Length</dt><dd>${v.length}</dd>
             <dt>Released</dt><dd>2026</dd>
             <dt>The song</dt><dd><a href="/records/${vRecord.slug}/">${esc(v.song)}</a>, from the record ${esc(vRecord.title)}</dd>
