@@ -296,6 +296,11 @@ h2 {
   text-transform: uppercase; white-space: nowrap; border-radius: 2px; pointer-events: none;
 }
 .tracks li > .share { grid-template-columns: 1fr; place-items: center; width: 44px; height: auto; padding: 0; border-bottom: 1px solid var(--line); }
+.tracks li > .watch {
+  display: block; width: auto; flex: none; padding: 0 8px; align-self: stretch;
+  font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; white-space: nowrap; color: var(--ochre);
+}
+.tracks li > .watch:hover, .tracks li > .watch:focus-visible { color: var(--bone); }
 .player-controls .share { width: 38px; height: 38px; padding: 0; }
 
 /* merch band */

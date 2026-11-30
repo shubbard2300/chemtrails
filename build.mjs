@@ -195,7 +195,11 @@ const meta = (r) => [r.year, r.genre, `${r.tracks.length} tracks`, r.total].filt
 function recPanel(r, i, page = false) {
   const flip = i % 2 ? " rec--flip" : "";
   const rows = r.tracks
-    .map(([t, p], k) => `<li><button type="button" data-i="${k}"><span class="n">${String(k + 1).padStart(2, "0")}</span><span class="t">${esc(t)}</span><span class="d"></span></button>${shareBtn(t, scTrack(p))}</li>`)
+    .map(([t, p], k) => {
+      const v = VIDEOS.find((v) => v.record === r.slug && (v.track ?? v.song) === t);
+      const watch = v ? `<button type="button" class="watch" data-video-open="track" data-video="${v.slug}" aria-label="Watch the music video for ${esc(v.song)}">Watch video</button>` : "";
+      return `<li><button type="button" data-i="${k}"><span class="n">${String(k + 1).padStart(2, "0")}</span><span class="t">${esc(t)}</span><span class="d"></span></button>${watch}${shareBtn(t, scTrack(p))}</li>`;
+    })
     .join("");
   const notes = page
     ? r.desc.split(/\n\s*\n/).map((p) => `<p>${esc(p.replace(/\s*\n\s*/g, " "))}</p>`).join("")
@@ -496,7 +500,7 @@ records.forEach((r, i) => {
     title: `${r.title} — Chemtrails (${r.tracks.length} tracks)`,
     description: desc,
     path: `/records/${r.slug}/`,
-    modal: VIDEOS.some((v) => v.recordCta && v.record === r.slug),
+    modal: VIDEOS.some((v) => v.record === r.slug),
     body: `\n  <main class="record-page">${recPanel(r, i, true)}\n    <section class="section more-records"><p class="kicker">More records</p><div class="more-grid">${others}</div></section>\n  </main>`,
     jsonld: { "@context": "https://schema.org", "@graph": [albumLd(r), crumbs([["Chemtrails", "/"], [r.title, `/records/${r.slug}/`]])] },
   });
