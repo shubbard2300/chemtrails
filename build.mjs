@@ -30,6 +30,7 @@ const icon = (href, label, k, extra = "") =>
   `<a href="${href}" target="_blank" rel="noopener" aria-label="${label}" title="${label}"${extra}><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="${ICONS[k]}"/></svg></a>`;
 const GA = "G-CT6DLJGNE0";
 const { records } = JSON.parse(readFileSync(join(ROOT, "content/records.json"), "utf8"));
+const { cast } = JSON.parse(readFileSync(join(ROOT, "content/cast.json"), "utf8"));
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const hash = (f) => createHash("md5").update(readFileSync(join(ROOT, f))).digest("hex").slice(0, 8);
@@ -254,7 +255,7 @@ const SCENE = `
   </svg>
 </div>`;
 
-function layout({ title, description, path, jsonld, body, home = false, ogType = home ? "website" : "music.album", image = "/assets/og-image.jpeg", modal = false }) {
+function layout({ title, description, path, jsonld, body, home = false, ogType = home ? "website" : "music.album", image = "/assets/og-image.jpeg", modal = false, noindex = false }) {
   const url = SITE + path;
   const img = SITE + image;
   return `<!DOCTYPE html>
@@ -263,7 +264,7 @@ function layout({ title, description, path, jsonld, body, home = false, ogType =
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>${esc(title)}</title>
-  <meta name="description" content="${esc(description)}">
+  <meta name="description" content="${esc(description)}">${noindex ? '\n  <meta name="robots" content="noindex">' : ""}
   <link rel="canonical" href="${url}">
   <meta property="og:site_name" content="Chemtrails">
   <meta property="og:title" content="${esc(title)}">
@@ -575,6 +576,50 @@ const videoPages = VIDEOS.map((v) => {
   return html;
 });
 
+// ---------- voices page: the singers' bios ----------
+// Unlisted until Steven links it: no nav item, not in sitemap or llms.txt, noindex.
+// To launch: add a nav link in layout(), drop `noindex`, add "/voices/" to `urls`.
+const VOICES_PATH = "/voices/";
+const voiceCards = cast.map((c) => {
+  const vids = c.videos.map((slug) => VIDEOS.find((v) => v.slug === slug) ?? (() => { throw new Error(`cast.json: unknown video ${slug}`); })());
+  const heard = vids.length
+    ? vids.map((v) => `<a href="${v.path}">${esc(v.song)}</a>`).join(", ")
+    : `<a href="/#records">Every record</a>`;
+  const img = c.img ?? `/assets/cast/${c.slug}.webp`;
+  return `
+      <article class="voice" id="${c.slug}">
+        <img src="${img}" alt="${esc(c.alt)}" width="640" height="640" loading="lazy" decoding="async">
+        <div class="voice-text">
+          <p class="kicker">${esc(c.role)}</p>
+          <h2>${esc(c.name)}</h2>
+          <p>${esc(c.bio)}</p>
+          <p class="voice-heard"><span>Heard on</span> ${heard}</p>
+        </div>
+      </article>`;
+}).join("");
+const voices = layout({
+  title: "The Voices | Chemtrails",
+  description: "The singers of Chemtrails: Zora Kael, Maren, Ocra, Tegola and Salvia, and the musician who writes for them.",
+  path: VOICES_PATH,
+  ogType: "website",
+  noindex: true,
+  body: `
+  <main class="voices-page">
+    <section class="section">
+      <div class="sec-head">
+        <p class="kicker">The voices</p>
+        <h2>Who's singing.</h2>
+        <p class="sec-sub">Every song is a transmission, and somebody has to carry it. These are the voices on the records and in the videos.</p>
+      </div>
+      <div class="voices">${voiceCards}
+      </div>
+    </section>
+  </main>`,
+  jsonld: { "@context": "https://schema.org", "@graph": [crumbs([["Chemtrails", "/"], ["The Voices", VOICES_PATH]])] },
+});
+mkdirSync(join(ROOT, "voices"), { recursive: true });
+writeFileSync(join(ROOT, "voices", "index.html"), voices);
+
 // ---------- sitemap + llms.txt ----------
 const urls = ["/", ...VIDEOS.map((v) => v.path), ...records.map((r) => `/records/${r.slug}/`)];
 writeFileSync(
@@ -624,8 +669,8 @@ The artist behind Chemtrails is a West Coast musician and producer born on the O
 );
 
 // Fail loudly on a broken internal link.
-const known = new Set(["/", ...VIDEOS.map((v) => v.path), ...records.map((r) => `/records/${r.slug}/`)]);
-for (const html of [home, ...videoPages, ...records.map((r) => readFileSync(join(ROOT, "records", r.slug, "index.html"), "utf8"))]) {
+const known = new Set(["/", VOICES_PATH, ...VIDEOS.map((v) => v.path), ...records.map((r) => `/records/${r.slug}/`)]);
+for (const html of [home, voices, ...videoPages,...records.map((r) => readFileSync(join(ROOT, "records", r.slug, "index.html"), "utf8"))]) {
   for (const [, href] of html.matchAll(/href="(\/[^"#?]*)/g)) {
     if (!/\.\w+$/.test(href) && !known.has(href)) throw new Error(`broken internal link: ${href}`);
   }

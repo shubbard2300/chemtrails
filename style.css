@@ -452,6 +452,29 @@ html:has(.vmodal[open]) { overflow: hidden; }
 .more-grid img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border: 3px solid var(--bone); margin-bottom: 8px; transition: transform 0.25s; }
 .more-grid a:hover img { transform: translateY(-4px) rotate(-1deg); }
 
+/* voices page: the singers' bios */
+.voices-page .section { padding-top: calc(var(--bar) + clamp(40px, 6vw, 90px)); }
+.voices-page .sec-head, .voices { max-width: 1100px; margin-inline: auto; }
+.voices { display: grid; gap: clamp(48px, 7vw, 96px); }
+.voice { display: grid; grid-template-columns: minmax(200px, 320px) 1fr; gap: clamp(24px, 5vw, 64px); align-items: center; }
+.voice:nth-child(even) { grid-template-columns: 1fr minmax(200px, 320px); }
+.voice:nth-child(even) img { order: 2; transform: rotate(2deg); }
+.voice img {
+  width: 100%; height: auto; aspect-ratio: 1; object-fit: cover;
+  border: 6px solid var(--bone); transform: rotate(-2deg);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5); filter: sepia(0.2) saturate(0.95);
+}
+.voice h2 { margin: 12px 0 18px; font-size: clamp(40px, 6vw, 84px); overflow-wrap: anywhere; }
+.voice-text p:not(.kicker) { color: var(--bone-dim); font-size: 17px; max-width: 58ch; }
+.voice-text .voice-heard { margin-top: 18px; color: var(--bone); font-size: 15px; }
+.voice-heard span { margin-right: 10px; font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ochre); font-weight: 500; }
+.voice-heard a { text-decoration-color: var(--line); text-underline-offset: 3px; }
+.voice-heard a:hover { color: var(--ochre); }
+@media (max-width: 760px) {
+  .voice, .voice:nth-child(even) { grid-template-columns: 1fr; }
+  .voice img, .voice:nth-child(even) img { order: 0; max-width: 260px; }
+}
+
 /* footer */
 .footer {
   display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;

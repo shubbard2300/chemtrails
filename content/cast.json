@@ -1,0 +1,54 @@
+{
+  "_note": "The voices page (/voices/). Bios mirror the Chemtrails Cast manager (artifact f3229b29, db `cast`); edit there and here together. `videos` are VIDEOS slugs in build.mjs. Portraits live at assets/cast/<slug>.webp (640px) unless `img` says otherwise.",
+  "cast": [
+    {
+      "slug": "zora-kael",
+      "name": "Zora Kael",
+      "role": "Lead singer and voodoo priestess",
+      "videos": ["matchbook-saint"],
+      "alt": "Zora Kael, a woman with long spiral dreadlocks in a crooked charm-hung top hat",
+      "bio": "Zora Kael sings the way other people pray, loud and in the dark. By day she reads charms for anyone who knocks on the townhouse door; by night she fronts the band that fills half of New Orleans. When the Devil took Georgia's soul, she didn't bargain or beg. She tuned up, walked into his hall, and played him for it."
+    },
+    {
+      "slug": "maren",
+      "name": "Maren",
+      "role": "Protagonist and lead singer",
+      "videos": ["mirror-girl", "we-split-last-thursday"],
+      "alt": "Maren, a young woman with long dark hair in a black blazer and a white blouse with a black ribbon tie",
+      "bio": "Maren is the one who stayed. Someone she loved is gone, and the house won't let her forget it: the coat still hangs by the back door and the radio keeps talking to her. She walks the drowned village at night looking for signs, and comes home to the kitchen where the two moons hang over the sink. By morning she isn't sure what's real, but she isn't afraid anymore."
+    },
+    {
+      "slug": "ocra",
+      "name": "Ocra",
+      "role": "Lead synth, the band's voice",
+      "videos": ["menage-a-bass"],
+      "alt": "Ocra, a calico cat woman with amber eyes and long black hair, in a dusty ochre scarf",
+      "bio": "Ocra is the band's quiet center of gravity. She doesn't raise her voice, because she's never had to. When the trio rolls into a new place, the others wait for her to lower her scarf before anyone speaks. She reads a room the way she reads a patch bay, by listening for what's out of tune."
+    },
+    {
+      "slug": "tegola",
+      "name": "Tegola",
+      "role": "Bass, and she drives the car",
+      "videos": ["menage-a-bass"],
+      "alt": "Tegola, a dark tortoiseshell calico cat woman with green-hazel eyes, in a faded teal scarf",
+      "bio": "Tegola can't sit still, which is why she's always behind the wheel. She plays bass the way she drives, a little too fast and grinning about it. She's the one with the dry comeback, and the one who skids the roadster sideways to a stop just because she can."
+    },
+    {
+      "slug": "salvia",
+      "name": "Salvia",
+      "role": "Tape decks and percussion",
+      "videos": ["menage-a-bass"],
+      "alt": "Salvia, a pale dilute calico cat woman with grey-blue eyes, in a burnt-orange scarf",
+      "bio": "Salvia notices everything and says almost nothing. She collects sounds on tape wherever the band goes, wind through ruins, engines, strangers talking, and loops them back into the set. On stage she's the first to lose herself and the last to stop moving."
+    },
+    {
+      "slug": "chemtrails",
+      "name": "Chemtrails",
+      "role": "Songwriter, producer, keys and guitar",
+      "videos": [],
+      "img": "/assets/avatar.webp",
+      "alt": "Chemtrails",
+      "bio": "A West Coast musician and producer, born on the Oregon coast, who picked up a trumpet at six and never really stopped chasing sound. Rave and DJ nights in Portland and San Francisco, then guitar, keys and production with Venus In Spurs and Terra Firma. Every record here starts with him, a keyboard and a lot of Pacific Northwest fog. The singers above are the voices he writes for."
+    }
+  ]
+}
