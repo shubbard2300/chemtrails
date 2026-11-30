@@ -458,6 +458,7 @@ ${records.map((r, i) => recPanel(r, i)).join("\n")}
           <p>He's moved through bands, genres, and roles (guitarist, then keyboardist and producer with Venus In Spurs, into the experimental rock terrain of Terra Firma), each chapter pushing further into the territory where performance bleeds into atmosphere.</p>
           <p>As Chemtrails, the solo work resists easy classification: layered soundscapes built from keyboards, guitar, and ambient texture that feel less like songs and more like locations. Equal parts Pacific Northwest gloom, late-night studio instinct, and something faintly unsettling, like a place you've been but can't quite place.</p>
           <p class="about-sig">Cinematic without the pretension. Ambient without the distance.</p>
+          <a class="btn-link" href="/voices/">Meet the voices →</a>
         </div>
       </div>
     </section>
@@ -577,8 +578,8 @@ const videoPages = VIDEOS.map((v) => {
 });
 
 // ---------- voices page: the singers' bios ----------
-// Unlisted until Steven links it: no nav item, not in sitemap or llms.txt, noindex.
-// To launch: add a nav link in layout(), drop `noindex`, add "/voices/" to `urls`.
+// Linked only from the About section (2026-11-29); no nav item, not in sitemap or llms.txt, noindex.
+// To go fully public: drop `noindex`, add "/voices/" to `urls` (and a nav link if wanted).
 const VOICES_PATH = "/voices/";
 const voiceCards = cast.map((c) => {
   const vids = c.videos.map((slug) => VIDEOS.find((v) => v.slug === slug) ?? (() => { throw new Error(`cast.json: unknown video ${slug}`); })());
