@@ -551,7 +551,7 @@ const videoPages = VIDEOS.map((v) => {
   };
   const body = `
   <main class="video-page">
-    <article class="section vp">
+    <section class="section vp">
       <div class="vp-inner">
         <p class="kicker">Music video · ${v.length}</p>
         <h1 class="vp-title">${esc(v.song)}</h1>
@@ -583,7 +583,7 @@ const videoPages = VIDEOS.map((v) => {
           </div>
         </div>
       </div>
-    </article>
+    </section>
   </main>`;
   const html = layout({
     title: `${v.title} | Chemtrails`,
