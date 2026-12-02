@@ -106,7 +106,7 @@ const VIDEOS = [
     llms: "three calico cat women, a 1960s dream car, alien cats and a firelit desert temple club, in a 1960s Italian sci-fi look",
     alt: "Three calico cat women riding in a cream open-top sports car across red dunes at sunset, one standing with her arms spread wide, a still from the music video",
     card: "The music video. Three calico cat women, a 1960s dream car, a pack of alien cats and a desert temple club that comes down around them.",
-    credits: [["Music", "Chemtrails"]],
+    credits: [["Music", "Chemtrails"], ["Synth and voice", "Ocra", "ocra"], ["Bass, and the wheel", "Tegola", "tegola"], ["Tapes and percussion", "Salvia", "salvia"]],
     madeWith: "AI-generated footage, edited by hand. The song was made with Suno.",
   },
   {
