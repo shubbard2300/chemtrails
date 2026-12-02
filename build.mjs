@@ -70,7 +70,7 @@ const VIDEOS = [
     llms: "a grieving woman in a flooded far-future Oregon coast village, two moons over the kitchen sink, from grief to first light",
     alt: "A young woman in a black blazer at a stone kitchen sink, two moons over the sea in the window behind her, a still from the music video",
     card: "The music video. A grieving woman in a flooded far-future village on the Oregon coast, two moons over the kitchen sink, from grief to first light.",
-    credits: [["Music", "Chemtrails"]],
+    credits: [["Music", "Chemtrails"], ["Featuring", "Maren", "maren"]],
     madeWith: "AI-generated footage, edited by hand. The song was made with Suno.",
   },
   {
