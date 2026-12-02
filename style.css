@@ -83,7 +83,10 @@ h2 {
 }
 .nav-links a:hover { color: var(--ochre); }
 @media (max-width: 700px) {
-  .nav-links a:not(:last-child):not(:first-child) { display: none; }
+  .nav-links a:not(:last-child):not(:first-child):not([href="/about/"]) { display: none; }
+  .nav-links { gap: 12px; }
+  .nav { gap: 14px; }
+  .nav-links a { white-space: nowrap; letter-spacing: 0.12em; }
   .nav-logo { font-size: 18px; }
 }
 
@@ -441,6 +444,8 @@ html:has(.vmodal[open]) { overflow: hidden; }
 .about-text .kicker { margin-bottom: 18px; display: block; }
 .about-text p { color: var(--bone-dim); margin-bottom: 18px; max-width: 62ch; }
 .about-text .about-sig { color: var(--ochre); font-style: italic; }
+.about-text .about-name { margin: -6px 0 22px; font-size: clamp(40px, 6vw, 84px); overflow-wrap: anywhere; }
+.about-page #voices { padding-top: 0; }
 @media (max-width: 800px) { .about-grid { grid-template-columns: 1fr; } .about-photo img { max-width: 260px; } }
 
 /* record pages */

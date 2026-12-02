@@ -32,14 +32,15 @@ const GA = "G-CT6DLJGNE0";
 const { records } = JSON.parse(readFileSync(join(ROOT, "content/records.json"), "utf8"));
 const { cast } = JSON.parse(readFileSync(join(ROOT, "content/cast.json"), "utf8"));
 const { posts } = JSON.parse(readFileSync(join(ROOT, "content/posts.json"), "utf8"));
-// A singer gets a member page (/voices/<slug>/) once she has a full bio; until then links go to her roster card.
+// A singer gets a member page (/voices/<slug>/) once she has a full bio; until then links go to her card on /about/.
 const hasPage = (c) => Boolean(c.bioFull);
 const voiceHref = (slug) => {
   const c = cast.find((x) => x.slug === slug);
   if (!c) throw new Error(`unknown cast slug ${slug}`);
-  return hasPage(c) ? `/voices/${slug}/` : `/voices/#${slug}`;
+  return hasPage(c) ? `/voices/${slug}/` : `/about/#${slug}`;
 };
 
+const fmtDate = (d) => new Date(d + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const hash = (f) => createHash("md5").update(readFileSync(join(ROOT, f))).digest("hex").slice(0, 8);
 const V = { css: hash("style.css"), js: hash("site.js") };
@@ -191,6 +192,28 @@ for (const v of VIDEOS) {
 const VIDEO = VIDEOS[0];
 const YT = { id: VIDEO.yt, channel: YT_CHANNEL };
 const VIDEO_PATH = VIDEO.path;
+
+// Catalog and Newest, recomputed every build. Newest is the latest music video (by `uploaded`; a tie goes to the one
+// listed later) or the latest song, whichever came last. A song's date is the day a build first saw its track path,
+// stamped into content/track-dates.json (the 147 tracks there on 2026-12-01 are "" and never count). Commit that file.
+const CATALOG = `${records.length} records (${total} tracks), ${VIDEOS.length} music videos`;
+const TD_FILE = join(ROOT, "content/track-dates.json");
+const td = JSON.parse(readFileSync(TD_FILE, "utf8"));
+const localDay = new Date().toLocaleDateString("en-CA"); // YYYY-MM-DD in Portland, not UTC
+let stamped = 0;
+for (const r of records) for (const [, p] of r.tracks) if (!(p in td.dates)) { td.dates[p] = localDay; stamped++; }
+if (stamped) writeFileSync(TD_FILE, JSON.stringify(td, null, 1) + "\n");
+const newVideo = VIDEOS.reduce((a, v) => (v.uploaded >= a.uploaded ? v : a));
+let newSong = null;
+for (const r of records) for (const [t, p] of r.tracks) {
+  const d = td.dates[p];
+  if (d && (!newSong || d >= newSong.date)) newSong = { t, r, date: d };
+}
+const NEWEST = newSong && newSong.date > newVideo.uploaded
+  ? { html: `"<a href="/records/${newSong.r.slug}/">${esc(newSong.t)}</a>", a new song on ${esc(newSong.r.title)} (${fmtDate(newSong.date)})`,
+      text: `the song "${newSong.t}" on the record ${newSong.r.title} (${fmtDate(newSong.date)})` }
+  : { html: `the music video for "<a href="${newVideo.path}">${esc(newVideo.song)}</a>" (${fmtDate(newVideo.uploaded)})`,
+      text: `the music video for "${newVideo.song}" (${fmtDate(newVideo.uploaded)}, ${newVideo.length})` };
 // What site.js needs to play any of them in the modal.
 const VIDEO_DATA = Object.fromEntries(VIDEOS.map((v) => [v.slug, { yt: v.yt, title: v.title, page: v.path }]));
 const watchBtn = (v, placement, cls = "btn btn-line") => `<button type="button" class="${cls}" data-video-open="${placement}" data-video="${v.slug}">▶&nbsp;&nbsp;Watch the video</button>`;
@@ -323,7 +346,7 @@ function layout({ title, description, path, jsonld, body, home = false, ogType =
       <a href="/#video">Video</a>
       <a href="/#records">Records</a>
       <a href="/#signal">The Signal</a>
-      <a href="/#about">About</a>
+      <a href="/about/">About</a>
       <a href="${SC_USER}" target="_blank" rel="noopener">SoundCloud ↗</a>
     </div>
   </nav>
@@ -465,29 +488,6 @@ ${records.map((r, i) => recPanel(r, i)).join("\n")}
         <p class="support-fine">Not into PayPal? Streaming still helps, and so does telling one person about it. The transmissions continue either way. But the fog machine isn't free.</p>
       </div>
     </section>
-
-    <section class="section about" id="about">
-      <div class="about-grid">
-        <div class="about-photo"><img src="/assets/avatar.webp" alt="Chemtrails" loading="lazy" decoding="async" width="640" height="640"></div>
-        <div class="about-text">
-          <p class="kicker">About</p>
-          <dl class="glance">
-            <dt>Chemtrails is</dt><dd>a synth-rock music project from Portland, Oregon</dd>
-            <dt>Sound</dt><dd>dreamy synth rock, cosmic disco, psychedelic pop, vintage science fiction</dd>
-            <dt>Catalog</dt><dd>${records.length} records (${total} tracks)</dd>
-            <dt>Newest</dt><dd>the music video for "${esc(VIDEO.song)}" (2026)</dd>
-            <dt>Listen</dt><dd><a href="${SC_USER}" target="_blank" rel="noopener">SoundCloud</a>, <a href="${SPOTIFY}" target="_blank" rel="noopener">Spotify</a>, <a href="${APPLE}" target="_blank" rel="noopener">Apple Music</a> and <a href="${YT.channel}" target="_blank" rel="noopener" data-ev="youtube_click">YouTube</a></dd>
-            <dt>Follow</dt><dd><a href="${IG}" target="_blank" rel="noopener">Instagram</a> and <a href="${FB}" target="_blank" rel="noopener">Facebook</a></dd>
-          </dl>
-          <p>A West Coast musician and producer who records as Chemtrails: a solo project built on ambient texture, cinematic atmosphere, and the gray weight of Pacific Northwest fog.</p>
-          <p>Born on the Oregon coast, he picked up a trumpet at six and never really stopped chasing sound. His instincts formed early, shaped by the records that filled the rooms of his childhood, deepened by the rave and DJ culture of Portland and San Francisco, and refined across decades of band work, studio obsession, and an unrelenting appetite for what sound can do to a room.</p>
-          <p>He's moved through bands, genres, and roles (guitarist, then keyboardist and producer with Venus In Spurs, into the experimental rock terrain of Terra Firma), each chapter pushing further into the territory where performance bleeds into atmosphere.</p>
-          <p>As Chemtrails, the solo work resists easy classification: layered soundscapes built from keyboards, guitar, and ambient texture that feel less like songs and more like locations. Equal parts Pacific Northwest gloom, late-night studio instinct, and something faintly unsettling, like a place you've been but can't quite place.</p>
-          <p class="about-sig">Cinematic without the pretension. Ambient without the distance.</p>
-          <a class="btn-link" href="/voices/">Meet the voices →</a>
-        </div>
-      </div>
-    </section>
   </main>`;
 
 const home = layout({
@@ -606,11 +606,10 @@ const videoPages = VIDEOS.map((v) => {
   return html;
 });
 
-// ---------- voices page: the singers' bios ----------
-// Linked only from the About section (2026-11-29); no nav item, not in sitemap or llms.txt, noindex.
-// To go fully public: drop `noindex`, add "/voices/" to `urls` (and a nav link if wanted).
-const VOICES_PATH = "/voices/";
-const voiceCards = cast.map((c) => {
+// ---------- about page: The Gamecat, then the voices (2026-12-01) ----------
+// Replaced the home About section and the hidden /voices/ page (vercel.json redirects /voices/ to /about/#voices).
+const ABOUT_PATH = "/about/";
+const voiceCards = cast.filter((c) => c.slug !== "the-gamecat").map((c) => {
   const vids = c.videos.map((slug) => VIDEOS.find((v) => v.slug === slug) ?? (() => { throw new Error(`cast.json: unknown video ${slug}`); })());
   const heard = vids.length
     ? vids.map((v) => `<a href="${v.path}">${esc(v.song)}</a>`).join(", ")
@@ -628,15 +627,36 @@ const voiceCards = cast.map((c) => {
         </div>
       </article>`;
 }).join("");
-const voices = layout({
-  title: "The Voices | Chemtrails",
-  description: "The singers of Chemtrails: Zora Kael, Maren, Ocra, Tegola and Salvia, and the musician who writes for them.",
-  path: VOICES_PATH,
+const aboutPage = layout({
+  title: "About Chemtrails: The Gamecat and the Voices",
+  description: "The musician behind Chemtrails, a synth-rock project from Portland, Oregon, and the singers on the records: Zora Kael, Maren, Ocra, Tegola and Salvia.",
+  path: ABOUT_PATH,
   ogType: "website",
-  noindex: true,
   body: `
-  <main class="voices-page">
-    <section class="section">
+  <main class="voices-page about-page">
+    <section class="section about" id="about">
+      <div class="about-grid">
+        <div class="about-photo"><img src="/assets/avatar.webp" alt="The Gamecat, the musician behind Chemtrails" fetchpriority="high" decoding="async" width="640" height="640"></div>
+        <div class="about-text">
+          <p class="kicker">About</p>
+          <h1 class="about-name">The Gamecat</h1>
+          <dl class="glance">
+            <dt>Chemtrails is</dt><dd>a synth-rock music project from Portland, Oregon</dd>
+            <dt>Sound</dt><dd>dreamy synth rock, cosmic disco, psychedelic pop, vintage science fiction</dd>
+            <dt>Catalog</dt><dd>${CATALOG}</dd>
+            <dt>Newest</dt><dd>${NEWEST.html}</dd>
+            <dt>Listen</dt><dd><a href="${SC_USER}" target="_blank" rel="noopener">SoundCloud</a>, <a href="${SPOTIFY}" target="_blank" rel="noopener">Spotify</a>, <a href="${APPLE}" target="_blank" rel="noopener">Apple Music</a> and <a href="${YT.channel}" target="_blank" rel="noopener" data-ev="youtube_click">YouTube</a></dd>
+            <dt>Follow</dt><dd><a href="${IG}" target="_blank" rel="noopener">Instagram</a> and <a href="${FB}" target="_blank" rel="noopener">Facebook</a></dd>
+          </dl>
+          <p>A West Coast musician and producer who records as Chemtrails: a solo project built on ambient texture, cinematic atmosphere, and the gray weight of Pacific Northwest fog.</p>
+          <p>Born on the Oregon coast, he picked up a trumpet at six and never really stopped chasing sound. His instincts formed early, shaped by the records that filled the rooms of his childhood, deepened by the rave and DJ culture of Portland and San Francisco, and refined across decades of band work, studio obsession, and an unrelenting appetite for what sound can do to a room.</p>
+          <p>He's moved through bands, genres, and roles (guitarist, then keyboardist and producer with Venus In Spurs, into the experimental rock terrain of Terra Firma), each chapter pushing further into the territory where performance bleeds into atmosphere.</p>
+          <p>As Chemtrails, the solo work resists easy classification: layered soundscapes built from keyboards, guitar, and ambient texture that feel less like songs and more like locations. Equal parts Pacific Northwest gloom, late-night studio instinct, and something faintly unsettling, like a place you've been but can't quite place.</p>
+          <p class="about-sig">Cinematic without the pretension. Ambient without the distance.</p>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="voices">
       <div class="sec-head">
         <p class="kicker">The voices</p>
         <h2>Who's singing.</h2>
@@ -646,13 +666,13 @@ const voices = layout({
       </div>
     </section>
   </main>`,
-  jsonld: { "@context": "https://schema.org", "@graph": [crumbs([["Chemtrails", "/"], ["The Voices", VOICES_PATH]])] },
+  jsonld: { "@context": "https://schema.org", "@graph": [{ "@type": "AboutPage", url: SITE + ABOUT_PATH, about: { "@id": BAND_ID } }, crumbs([["Chemtrails", "/"], ["About", ABOUT_PATH]])] },
 });
-mkdirSync(join(ROOT, "voices"), { recursive: true });
-writeFileSync(join(ROOT, "voices", "index.html"), voices);
+mkdirSync(join(ROOT, "about"), { recursive: true });
+writeFileSync(join(ROOT, "about", "index.html"), aboutPage);
 
 // ---------- member pages: /voices/<slug>/, one per singer with a full bio ----------
-// Same visibility as /voices/: noindex, not in the sitemap. Sections with no data are left out.
+// noindex, not in the sitemap. Sections with no data are left out.
 // Optional cast.json fields: `intro` {yt, poster, length} for the self-intro video,
 // `interview` [{q, a}] (the transcript) and `interviewAudio` (an mp3 path).
 for (const p of posts) {
@@ -665,7 +685,6 @@ const prose = (t) => t.split(/\n\n+/).map((para) => {
   const h = esc(para).replace(/\[([^\]]+)\]\((\/voices\/[^)\s]*)\)/g, (_, txt, href) => `<a href="${href}">${txt}</a>`);
   return h.startsWith("&quot;") || h.startsWith("“") ? `<p class="mp-quote">${h}</p>` : `<p>${h}</p>`;
 }).join("\n          ");
-const fmtDate = (d) => new Date(d + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
 const memberPages = cast.filter(hasPage).map((c) => {
   const path = `/voices/${c.slug}/`;
   const first = c.name.split(" ")[0];
@@ -725,7 +744,7 @@ const memberPages = cast.filter(hasPage).map((c) => {
         <div class="mp-prose">
           ${prose(c.bioFull)}
         </div>`)}${onRecords}${social}${interview}
-        <p class="mp-back"><a class="btn-link" href="/voices/">All the voices</a></p>
+        <p class="mp-back"><a class="btn-link" href="/about/#voices">All the voices</a></p>
       </div>
     </section>
   </main>`;
@@ -736,7 +755,7 @@ const memberPages = cast.filter(hasPage).map((c) => {
     ogType: "profile",
     noindex: true,
     body,
-    jsonld: { "@context": "https://schema.org", "@graph": [crumbs([["Chemtrails", "/"], ["The Voices", VOICES_PATH], [c.name, path]])] },
+    jsonld: { "@context": "https://schema.org", "@graph": [crumbs([["Chemtrails", "/"], ["About", ABOUT_PATH], [c.name, path]])] },
   });
   mkdirSync(join(ROOT, "voices", c.slug), { recursive: true });
   writeFileSync(join(ROOT, "voices", c.slug, "index.html"), html);
@@ -744,7 +763,7 @@ const memberPages = cast.filter(hasPage).map((c) => {
 });
 
 // ---------- sitemap + llms.txt ----------
-const urls = ["/", ...VIDEOS.map((v) => v.path), ...records.map((r) => `/records/${r.slug}/`)];
+const urls = ["/", ABOUT_PATH, ...VIDEOS.map((v) => v.path), ...records.map((r) => `/records/${r.slug}/`)];
 writeFileSync(
   join(ROOT, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
@@ -761,12 +780,13 @@ writeFileSync(
 
 - Genre: synth-rock, cosmic disco, psychedelic pop, ambient
 - Based in: Portland, Oregon, United States
-- Catalog: ${records.length} records (${total} tracks), streamable on SoundCloud
-- Newest: the music video for "${VIDEO.song}" (2026, ${VIDEO.length})
+- Catalog: ${CATALOG}, streamable on SoundCloud and YouTube
+- Newest: ${NEWEST.text}
 
 ## Pages
 
-- [Chemtrails home](${SITE}/): the records, the music videos, merch and about
+- [Chemtrails home](${SITE}/): the records, the music videos and merch
+- [About](${SITE}/about/): the musician behind Chemtrails and the singers on the records
 ${VIDEOS.map((v) => `- [${v.song} (official music video${v.by === "Chemtrails" ? "" : ", " + v.by})](${SITE}${v.path}): ${v.llms}, ${v.length}, with credits and links to the song`).join("\n")}
 
 ## Records (streamable on the site, hosted on SoundCloud)
@@ -792,13 +812,13 @@ The artist behind Chemtrails is a West Coast musician and producer born on the O
 );
 
 // Fail loudly on a broken internal link.
-const known = new Set(["/", VOICES_PATH, ...memberPages.map((m) => m.path), ...VIDEOS.map((v) => v.path), ...records.map((r) => `/records/${r.slug}/`)]);
-for (const html of [home, voices, ...memberPages.map((m) => m.html), ...videoPages,...records.map((r) => readFileSync(join(ROOT, "records", r.slug, "index.html"), "utf8"))]) {
+const known = new Set(["/", ABOUT_PATH, ...memberPages.map((m) => m.path), ...VIDEOS.map((v) => v.path), ...records.map((r) => `/records/${r.slug}/`)]);
+for (const html of [home, aboutPage, ...memberPages.map((m) => m.html), ...videoPages,...records.map((r) => readFileSync(join(ROOT, "records", r.slug, "index.html"), "utf8"))]) {
   for (const [, href] of html.matchAll(/href="(\/[^"#?]*)/g)) {
     if (!/\.\w+$/.test(href) && !known.has(href)) throw new Error(`broken internal link: ${href}`);
   }
-  for (const [, slug] of html.matchAll(/href="\/voices\/#([^"]+)"/g)) {
-    if (!cast.some((c) => c.slug === slug)) throw new Error(`broken voices anchor: #${slug}`);
+  for (const [, slug] of html.matchAll(/href="\/about\/#([^"]+)"/g)) {
+    if (slug !== "voices" && !cast.some((c) => c.slug === slug)) throw new Error(`broken about anchor: #${slug}`);
   }
 }
 console.log(`built: ${urls.length} pages (incl. ${VIDEOS.length} video pages), ${records.length} records, ${total} tracks`);
