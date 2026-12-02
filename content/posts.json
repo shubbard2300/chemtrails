@@ -1,0 +1,28 @@
+{
+  "_note": "Social posts each singer appears in, for the 'Seen on social' section of her member page (/voices/<slug>/). One entry per piece of content; `links` keys are icon names in build.mjs (instagram, facebook, youtube); `video` is a VIDEOS slug whose poster is the thumbnail, or set `img`; optional `focus` (e.g. \"15%\") moves the vertical crop sideways. Add a row whenever a reel, Short or post is published.",
+  "posts": [
+    {
+      "title": "Matchbook Saint: the guitar battle",
+      "date": "2026-11-29",
+      "video": "matchbook-saint",
+      "focus": "15%",
+      "cast": ["zora-kael"],
+      "links": {
+        "instagram": "https://www.instagram.com/chemtrails.band/reel/DgVucR5BaIF/",
+        "facebook": "https://www.facebook.com/reel/973750558904668",
+        "youtube": "https://www.youtube.com/shorts/E0qlnEJC52g"
+      }
+    },
+    {
+      "title": "Joaquin's March: the chorus",
+      "date": "2026-11-29",
+      "video": "joaquins-march",
+      "cast": ["zora-kael"],
+      "links": {
+        "instagram": "https://www.instagram.com/chemtrails.band/reel/DgWv3l1B54j/",
+        "facebook": "https://www.facebook.com/reel/1085308454525722",
+        "youtube": "https://www.youtube.com/shorts/f-3oXjTEcw0"
+      }
+    }
+  ]
+}

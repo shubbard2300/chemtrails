@@ -528,3 +528,34 @@ html:has(.vmodal[open]) { overflow: hidden; }
   .layer, .hero-copy, .rec-bg, .rec-ghost, .rec-poster img { transform: none !important; }
   .btn, .merch-thumbs img, .tier, .more-grid img, .ns-poster img, .ns-play { transition: none; }
 }
+
+/* member pages: /voices/<slug>/ */
+.voice-text .voice-more { margin-top: 22px; }
+.member-page .section { padding-top: calc(var(--bar) + clamp(40px, 6vw, 90px)); }
+.mp { max-width: 1100px; margin: 0 auto; }
+.mp-head .vp-title { margin: 12px 0 18px; }
+.mp-sec { margin-top: clamp(56px, 8vw, 112px); padding-top: clamp(28px, 4vw, 48px); border-top: 1px solid var(--line); }
+.mp-h { margin: 0 0 clamp(20px, 3vw, 32px); font-size: clamp(32px, 4.5vw, 60px); }
+.mp-prose p { color: var(--bone-dim); font-size: 18px; line-height: 1.65; max-width: 62ch; margin-bottom: 18px; }
+.mp-prose a, .mp-qa a { color: var(--bone); text-decoration-color: var(--ochre); text-underline-offset: 3px; }
+.mp-prose a:hover { color: var(--ochre); }
+.mp-prose .mp-quote { color: var(--bone); font-size: clamp(19px, 2vw, 23px); line-height: 1.45; border-left: 3px solid var(--ochre); padding-left: 20px; margin-block: 28px; }
+.mp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: clamp(20px, 3vw, 32px); }
+.mp-card { display: block; color: var(--bone); text-decoration: none; }
+.mp-card img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border: 4px solid var(--bone); filter: sepia(0.2) saturate(0.95); transition: filter 0.3s; }
+a.mp-card:hover img, a.mp-card:focus-visible img { filter: none; }
+.mp-card-t { display: block; margin-top: 12px; font-family: var(--display); text-transform: uppercase; font-size: 24px; line-height: 1.05; }
+a.mp-card:hover .mp-card-t { color: var(--ochre); }
+.mp-card-m { display: block; margin-top: 6px; font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--bone-dim); }
+.mp-links { display: flex; gap: 16px; margin-top: 12px; }
+.mp-links a { color: var(--bone-dim); display: inline-flex; padding: 4px; margin: -4px; }
+.mp-links a:hover { color: var(--ochre); }
+.mp-audio { width: 100%; max-width: 62ch; margin-bottom: 24px; }
+.mp-qa { max-width: 62ch; }
+.mp-qa dt { font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ochre); font-weight: 500; }
+.mp-qa dd { color: var(--bone-dim); font-size: 17px; margin: 8px 0 26px; }
+.mp-back { margin-top: clamp(48px, 6vw, 80px); }
+@media (prefers-reduced-motion: reduce) { .mp-card img { transition: none; } }
+.mp-grid--reels { grid-template-columns: repeat(auto-fill, minmax(min(140px, 100%), 1fr)); max-width: 760px; }
+.mp-grid--reels img { aspect-ratio: 9 / 16; }
+.mp-grid--reels .mp-card-t { font-size: 20px; }

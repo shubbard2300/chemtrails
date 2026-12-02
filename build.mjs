@@ -31,6 +31,14 @@ const icon = (href, label, k, extra = "") =>
 const GA = "G-CT6DLJGNE0";
 const { records } = JSON.parse(readFileSync(join(ROOT, "content/records.json"), "utf8"));
 const { cast } = JSON.parse(readFileSync(join(ROOT, "content/cast.json"), "utf8"));
+const { posts } = JSON.parse(readFileSync(join(ROOT, "content/posts.json"), "utf8"));
+// A singer gets a member page (/voices/<slug>/) once she has a full bio; until then links go to her roster card.
+const hasPage = (c) => Boolean(c.bioFull);
+const voiceHref = (slug) => {
+  const c = cast.find((x) => x.slug === slug);
+  if (!c) throw new Error(`unknown cast slug ${slug}`);
+  return hasPage(c) ? `/voices/${slug}/` : `/voices/#${slug}`;
+};
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const hash = (f) => createHash("md5").update(readFileSync(join(ROOT, f))).digest("hex").slice(0, 8);
@@ -567,9 +575,8 @@ const videoPages = VIDEOS.map((v) => {
           <p>${esc(v.desc)}</p>
           <dl class="glance">
             ${v.credits.map(([k, val, bio]) => {
-              // optional third item: a cast.json slug, linking the name to its card on /voices/
-              if (bio && !cast.some((c) => c.slug === bio)) throw new Error(`credits: unknown cast slug ${bio} on ${v.slug}`);
-              return `<dt>${esc(k)}</dt><dd>${bio ? `<a href="/voices/#${bio}">${esc(val)}</a>` : esc(val)}</dd>`;
+              // optional third item: a cast.json slug, linking the name to her member page (or roster card)
+              return `<dt>${esc(k)}</dt><dd>${bio ? `<a href="${voiceHref(bio)}">${esc(val)}</a>` : esc(val)}</dd>`;
             }).join("\n            ")}
             <dt>Length</dt><dd>${v.length}</dd>
             <dt>Released</dt><dd>2026</dd>
@@ -616,7 +623,8 @@ const voiceCards = cast.map((c) => {
           <p class="kicker">${esc(c.role)}</p>
           <h2>${esc(c.name)}</h2>
           <p>${esc(c.bio)}</p>
-          <p class="voice-heard"><span>Heard on</span> ${heard}</p>
+          <p class="voice-heard"><span>Heard on</span> ${heard}</p>${hasPage(c) ? `
+          <p class="voice-more"><a class="btn-link" href="/voices/${c.slug}/">Read the full story →</a></p>` : ""}
         </div>
       </article>`;
 }).join("");
@@ -642,6 +650,98 @@ const voices = layout({
 });
 mkdirSync(join(ROOT, "voices"), { recursive: true });
 writeFileSync(join(ROOT, "voices", "index.html"), voices);
+
+// ---------- member pages: /voices/<slug>/, one per singer with a full bio ----------
+// Same visibility as /voices/: noindex, not in the sitemap. Sections with no data are left out.
+// Optional cast.json fields: `intro` {yt, poster, length} for the self-intro video,
+// `interview` [{q, a}] (the transcript) and `interviewAudio` (an mp3 path).
+for (const p of posts) {
+  for (const s of p.cast) voiceHref(s); // throws on an unknown slug
+  if (p.video && !VIDEOS.some((v) => v.slug === p.video)) throw new Error(`posts.json: unknown video ${p.video}`);
+  for (const k of Object.keys(p.links)) if (!ICONS[k]) throw new Error(`posts.json: no icon for ${k}`);
+}
+// Bio prose: blank lines split paragraphs; [Name](/voices/...) becomes a link; a paragraph that opens with a quote is a pull quote.
+const prose = (t) => t.split(/\n\n+/).map((para) => {
+  const h = esc(para).replace(/\[([^\]]+)\]\((\/voices\/[^)\s]*)\)/g, (_, txt, href) => `<a href="${href}">${txt}</a>`);
+  return h.startsWith("&quot;") || h.startsWith("“") ? `<p class="mp-quote">${h}</p>` : `<p>${h}</p>`;
+}).join("\n          ");
+const fmtDate = (d) => new Date(d + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+const memberPages = cast.filter(hasPage).map((c) => {
+  const path = `/voices/${c.slug}/`;
+  const first = c.name.split(" ")[0];
+  const vids = c.videos.map((s) => VIDEOS.find((v) => v.slug === s));
+  const img = c.img ?? `/assets/cast/${c.slug}.webp`;
+  const heard = vids.length ? vids.map((v) => `<a href="${v.path}">${esc(v.song)}</a>`).join(", ") : `<a href="/#records">Every record</a>`;
+  const seen = posts.filter((p) => p.cast.includes(c.slug)).sort((a, b) => b.date.localeCompare(a.date));
+  const sec = (title, inner) => `
+      <section class="mp-sec">
+        <h2 class="mp-h">${title}</h2>${inner}
+      </section>`;
+  const intro = c.intro ? sec(`Meet ${esc(first)}`, `
+        <div class="vp-player" id="vp-player" data-yt="${c.intro.yt}" data-title="${esc(`Meet ${c.name}`)}" data-video="${c.slug}-intro">
+          <button type="button" class="ns-poster" data-vp-play aria-label="Play ${esc(c.name)}'s introduction">
+            <img src="${c.intro.poster}" alt="${esc(c.name)} introducing herself" width="1280" height="720" decoding="async">
+            <span class="ns-play" aria-hidden="true">▶</span><span class="ns-time" aria-hidden="true">${c.intro.length}</span>
+          </button>
+        </div>`) : "";
+  const onRecords = vids.length ? sec("On the records", `
+        <div class="mp-grid">${vids.map((v) => `
+          <a class="mp-card" href="${v.path}">
+            <img src="${v.poster}" alt="${esc(v.alt)}" width="1280" height="720" loading="lazy" decoding="async">
+            <span class="mp-card-t">${esc(v.song)}</span>
+            <span class="mp-card-m">Music video · ${v.length}</span>
+          </a>`).join("")}
+        </div>`) : "";
+  const social = seen.length ? sec("Seen on social", `
+        <div class="mp-grid mp-grid--reels">${seen.map((p) => {
+          const v = p.video && VIDEOS.find((x) => x.slug === p.video);
+          const src = p.img ?? v.poster;
+          return `
+          <article class="mp-card">
+            <img src="${src}" alt="" width="1280" height="720" loading="lazy" decoding="async"${p.focus ? ` style="object-position:${esc(p.focus)} 50%"` : ""}>
+            <span class="mp-card-t">${esc(p.title)}</span>
+            <span class="mp-card-m">${fmtDate(p.date)}</span>
+            <div class="mp-links">${Object.entries(p.links).map(([k, href]) => icon(esc(href), `${p.title} on ${k === "youtube" ? "YouTube" : k[0].toUpperCase() + k.slice(1)}`, k)).join("")}</div>
+          </article>`;
+        }).join("")}
+        </div>`) : "";
+  const interview = c.interview?.length ? sec("In conversation", `${c.interviewAudio ? `
+        <audio class="mp-audio" controls preload="none" src="${c.interviewAudio}"></audio>` : ""}
+        <dl class="mp-qa">${c.interview.map(({ q, a }) => `
+          <dt>${esc(q)}</dt><dd>${esc(a)}</dd>`).join("")}
+        </dl>`) : "";
+  const body = `
+  <main class="member-page">
+    <section class="section">
+      <div class="mp">
+        <header class="voice mp-head">
+          <img src="${img}" alt="${esc(c.alt)}" width="640" height="640" fetchpriority="high" decoding="async">
+          <div class="voice-text">
+            <p class="kicker">${esc(c.role)}</p>
+            <h1 class="vp-title">${esc(c.name)}</h1>
+            <p class="voice-heard"><span>Heard on</span> ${heard}</p>
+          </div>
+        </header>${intro}${sec(`${esc(first)}'s story`, `
+        <div class="mp-prose">
+          ${prose(c.bioFull)}
+        </div>`)}${onRecords}${social}${interview}
+        <p class="mp-back"><a class="btn-link" href="/voices/">All the voices</a></p>
+      </div>
+    </section>
+  </main>`;
+  const html = layout({
+    title: `${c.name} | The Voices | Chemtrails`,
+    description: c.bio.split(/(?<=[.!?])\s+/).slice(0, 2).join(" "),
+    path,
+    ogType: "profile",
+    noindex: true,
+    body,
+    jsonld: { "@context": "https://schema.org", "@graph": [crumbs([["Chemtrails", "/"], ["The Voices", VOICES_PATH], [c.name, path]])] },
+  });
+  mkdirSync(join(ROOT, "voices", c.slug), { recursive: true });
+  writeFileSync(join(ROOT, "voices", c.slug, "index.html"), html);
+  return { path, html };
+});
 
 // ---------- sitemap + llms.txt ----------
 const urls = ["/", ...VIDEOS.map((v) => v.path), ...records.map((r) => `/records/${r.slug}/`)];
@@ -692,10 +792,13 @@ The artist behind Chemtrails is a West Coast musician and producer born on the O
 );
 
 // Fail loudly on a broken internal link.
-const known = new Set(["/", VOICES_PATH, ...VIDEOS.map((v) => v.path), ...records.map((r) => `/records/${r.slug}/`)]);
-for (const html of [home, voices, ...videoPages,...records.map((r) => readFileSync(join(ROOT, "records", r.slug, "index.html"), "utf8"))]) {
+const known = new Set(["/", VOICES_PATH, ...memberPages.map((m) => m.path), ...VIDEOS.map((v) => v.path), ...records.map((r) => `/records/${r.slug}/`)]);
+for (const html of [home, voices, ...memberPages.map((m) => m.html), ...videoPages,...records.map((r) => readFileSync(join(ROOT, "records", r.slug, "index.html"), "utf8"))]) {
   for (const [, href] of html.matchAll(/href="(\/[^"#?]*)/g)) {
     if (!/\.\w+$/.test(href) && !known.has(href)) throw new Error(`broken internal link: ${href}`);
+  }
+  for (const [, slug] of html.matchAll(/href="\/voices\/#([^"]+)"/g)) {
+    if (!cast.some((c) => c.slug === slug)) throw new Error(`broken voices anchor: #${slug}`);
   }
 }
 console.log(`built: ${urls.length} pages (incl. ${VIDEOS.length} video pages), ${records.length} records, ${total} tracks`);
