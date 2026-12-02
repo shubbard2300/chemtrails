@@ -66,7 +66,7 @@ const VIDEOS = [
     length: "6:20",
     uploaded: "2026-11-24",
     desc: "Official music video for \"We Split Last, Thursday\" by Chemtrails (feat. Maren), a synth-rock project from Portland, Oregon. A grieving woman in a flooded far-future village on the Oregon coast sings through a night of rain and fog, two moons over the kitchen sink, until first light.",
-    meta: "Official music video for \"We Split Last, Thursday\" by Chemtrails, a synth-rock project from Portland, Oregon. Rain, fog and two moons over the kitchen sink, from grief to first light.",
+    meta: "Official music video for \"We Split Last, Thursday\" by Chemtrails (feat. Maren), a synth-rock project from Portland, Oregon. Rain, fog and two moons over the kitchen sink, from grief to first light.",
     llms: "a grieving woman in a flooded far-future Oregon coast village, two moons over the kitchen sink, from grief to first light",
     alt: "A young woman in a black blazer at a stone kitchen sink, two moons over the sea in the window behind her, a still from the music video",
     card: "The music video. A grieving woman in a flooded far-future village on the Oregon coast, two moons over the kitchen sink, from grief to first light.",
