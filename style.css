@@ -450,6 +450,20 @@ html:has(.vmodal[open]) { overflow: hidden; }
 }
 .about-text .kicker { margin-bottom: 18px; display: block; }
 .about-text p { color: var(--bone-dim); margin-bottom: 18px; max-width: 62ch; }
+/* the rest of the bio folds away so the voices sit higher; <details> keeps it in find-in-page and indexed */
+.about-more > summary { list-style: none; cursor: pointer; width: fit-content; margin-bottom: 18px; }
+.about-more > summary::-webkit-details-marker { display: none; }
+.about-more > summary .btn-link { display: inline-flex; align-items: center; gap: 1ch; }
+.about-more > summary .btn-link::before { content: ""; width: 0.45em; height: 0.45em; border: solid currentColor; border-width: 0 1.5px 1.5px 0; rotate: -45deg; }
+.about-more[open] > summary .btn-link::before { rotate: 45deg; }
+.about-more > summary:hover .btn-link { color: var(--ochre); border-color: var(--ochre); }
+.about-more[open] .more, .about-more:not([open]) .less { display: none; }
+.about-more::details-content { interpolate-size: allow-keywords; overflow: clip; contain: layout; }
+.about-more:not([open])::details-content { block-size: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .about-more::details-content { transition: block-size, content-visibility; transition-duration: 0.35s; transition-timing-function: ease-in-out; transition-behavior: allow-discrete; }
+  .about-more > summary .btn-link::before { transition: rotate 0.2s; }
+}
 .about-text .about-sig { color: var(--ochre); font-style: italic; }
 .about-text .about-name { margin: -6px 0 22px; font-size: clamp(40px, 6vw, 84px); overflow-wrap: anywhere; }
 .about-page #voices { padding-top: 0; }
