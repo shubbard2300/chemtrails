@@ -119,14 +119,15 @@
     if (d && r.dur) d.textContent = fmt(r.dur);
     bar.el.hidden = false;
     document.body.classList.add("has-player");
-    bar.art.src = r.art;
+    const art = (r.rows[i] && r.rows[i].dataset.art) || r.art; // a song's own cover, else the record's
+    bar.art.src = art;
     bar.title.textContent = s.title || "";
     bar.rec.textContent = r.title;
     bar.total.textContent = r.dur ? fmt(r.dur) : "–:––";
     bar.sc.href = s.permalink_url || r.sc;
     document.title = `▶ ${bar.title.textContent} — CHEMTRAILS`;
     if ("mediaSession" in navigator) {
-      navigator.mediaSession.metadata = new MediaMetadata({ title: bar.title.textContent, artist: "Chemtrails", album: r.title, artwork: [{ src: r.art, sizes: "480x480", type: "image/webp" }] });
+      navigator.mediaSession.metadata = new MediaMetadata({ title: bar.title.textContent, artist: "Chemtrails", album: r.title, artwork: [{ src: art, sizes: "480x480", type: "image/webp" }] });
     }
   }
 

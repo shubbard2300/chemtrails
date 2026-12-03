@@ -49,6 +49,8 @@ const today = new Date().toISOString().slice(0, 10);
 const scTrack = (p) => `https://soundcloud.com${p}`;
 const SHARE_ICON = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const shareBtn = (title, url, cls = "") => `<button type="button" class="share${cls}" data-share="${esc(url)}" data-title="${esc(title)}" aria-label="Share ${esc(title)}" title="Share">${SHARE_ICON}</button>`;
+// A track may carry its own cover as a 3rd item: assets/tracks/<art>.webp (480px), shown in the player and on its video page.
+const trackArt = (art) => art && `/assets/tracks/${art}.webp?v=${hash(`assets/tracks/${art}.webp`)}`;
 const total = records.reduce((n, r) => n + r.tracks.length, 0);
 
 // The music videos (YouTube, Chemtrails channel). Each gets a page at /videos/<slug>/ and plays in the one modal.
@@ -245,10 +247,10 @@ const meta = (r) => [r.year, r.genre, `${r.tracks.length} tracks`, r.total].filt
 function recPanel(r, i, page = false) {
   const flip = i % 2 ? " rec--flip" : "";
   const rows = r.tracks
-    .map(([t, p], k) => {
+    .map(([t, p, art], k) => {
       const v = VIDEOS.find((v) => v.record === r.slug && (v.track ?? v.song) === t);
       const watch = v ? `<button type="button" class="watch" data-video-open="track" data-video="${v.slug}" aria-label="Watch the music video for ${esc(v.song)}">Watch video</button>` : "";
-      return `<li><button type="button" data-i="${k}"><span class="n">${String(k + 1).padStart(2, "0")}</span><span class="t">${esc(t)}</span><span class="d"></span></button>${watch}${shareBtn(t, scTrack(p))}</li>`;
+      return `<li${art ? ` data-art="${trackArt(art)}"` : ""}><button type="button" data-i="${k}"><span class="n">${String(k + 1).padStart(2, "0")}</span><span class="t">${esc(t)}</span><span class="d"></span></button>${watch}${shareBtn(t, scTrack(p))}</li>`;
     })
     .join("");
   const notes = page
@@ -539,7 +541,10 @@ records.forEach((r, i) => {
 // ---------- video pages ----------
 const videoPages = VIDEOS.map((v) => {
   const vRecord = records.find((r) => r.slug === v.record);
-  const songUrl = scTrack(vRecord.tracks.find(([t]) => t === (v.track || v.song))[1]); // `track` when the record lists the title differently
+  const [, songPath, songArt] = vRecord.tracks.find(([t]) => t === (v.track || v.song)); // `track` when the record lists the title differently
+  const songUrl = scTrack(songPath);
+  const cover = songArt ? `
+        <a class="vp-cover" href="${songUrl}" target="_blank" rel="noopener" data-ev="soundcloud_click"><img src="${trackArt(songArt)}" alt="${esc(v.song)} single cover art by Chemtrails" width="480" height="480" loading="lazy" decoding="async"><span>The single</span></a>` : "";
   const videoUrl = SITE + v.path;
   const band = v.by === "Chemtrails" ? artist : { "@type": "MusicGroup", name: v.by };
   const videoLd = {
@@ -571,6 +576,7 @@ const videoPages = VIDEOS.map((v) => {
           </button>
           <noscript><iframe src="https://www.youtube-nocookie.com/embed/${v.yt}?rel=0" title="${esc(v.title)}" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></noscript>
         </div>
+        <div class="vp-cols">
         <div class="vp-text">
           <p>${esc(v.desc)}</p>
           <dl class="glance">
@@ -588,6 +594,7 @@ const videoPages = VIDEOS.map((v) => {
             <a class="btn btn-line" href="${songUrl}" target="_blank" rel="noopener" data-ev="soundcloud_click">Listen on SoundCloud ↗</a>
             <a class="btn-link" href="/">More Chemtrails</a>
           </div>
+        </div>${cover}
         </div>
       </div>
     </section>
@@ -636,7 +643,7 @@ const aboutPage = layout({
   <main class="voices-page about-page">
     <section class="section about" id="about">
       <div class="about-grid">
-        <div class="about-photo"><img src="/assets/avatar.webp" alt="The Gamecat, the musician behind Chemtrails" fetchpriority="high" decoding="async" width="640" height="640"></div>
+        <div class="about-photo"><img src="/assets/avatar.webp?v=${hash("assets/avatar.webp")}" alt="The Gamecat, the musician behind Chemtrails" fetchpriority="high" decoding="async" width="640" height="640"></div>
         <div class="about-text">
           <p class="kicker">About</p>
           <h1 class="about-name">The Gamecat</h1>
