@@ -187,7 +187,7 @@
    "genre": "French Touch",
    "wash": "#a2401a",
    "sc": "https://soundcloud.com/chemtrails/sets/ete-super-8",
-   "total": "49:20",
+   "total": "45:49",
    "desc": "Named after the classic vintage film stock, Été Super 8 captures the fleeting warmth of an endless summer viewed through a nostalgic lens. Across the record, chemtrails pairs pulsing, analog basslines and 70s French touch rhythms with shimmering, heartbroken synth textures. It is an album built for both golden-hour coastal drives and 3:00 AM dancefloors—blending sleek European club sensibilities with the raw, flickering intimacy of celluloid memory.",
    "tracks": [
     [
@@ -215,21 +215,9 @@
      "/chemtrails/pista-a-waikiki-48"
     ],
     [
-     "Blue Eyes of Gold",
-     "/chemtrails/blue-eyes-of-gold-7"
-    ],
-    [
      "Mirror Girl",
      "/chemtrails/mirror-girl-38",
      "mirror-girl"
-    ],
-    [
-     "Under the Sun",
-     "/chemtrails/under-the-sun-62"
-    ],
-    [
-     "The Last Space Boat To Mars",
-     "/chemtrails/the-last-space-boat-to-mars-56"
     ],
     [
      "Electric Little Heart",
@@ -250,6 +238,10 @@
     [
      "Chrome Orbit",
      "/chemtrails/chrome-orbit-13"
+    ],
+    [
+     "The Last Space Boat To Mars",
+     "/chemtrails/the-last-space-boat-to-mars"
     ]
    ]
   },
