@@ -45,7 +45,7 @@ const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 const hash = (f) => createHash("md5").update(readFileSync(join(ROOT, f))).digest("hex").slice(0, 8);
 const V = { css: hash("style.css"), js: hash("site.js") };
 const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"];
-const today = new Date().toISOString().slice(0, 10);
+const today = new Date().toLocaleDateString("en-CA"); // YYYY-MM-DD in Portland, not UTC
 const scTrack = (p) => `https://soundcloud.com${p}`;
 const SHARE_ICON = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const shareBtn = (title, url, cls = "") => `<button type="button" class="share${cls}" data-share="${esc(url)}" data-title="${esc(title)}" aria-label="Share ${esc(title)}" title="Share">${SHARE_ICON}</button>`;
@@ -201,9 +201,8 @@ const VIDEO_PATH = VIDEO.path;
 const CATALOG = `${records.length} records (${total} tracks), ${VIDEOS.length} music videos`;
 const TD_FILE = join(ROOT, "content/track-dates.json");
 const td = JSON.parse(readFileSync(TD_FILE, "utf8"));
-const localDay = new Date().toLocaleDateString("en-CA"); // YYYY-MM-DD in Portland, not UTC
 let stamped = 0;
-for (const r of records) for (const [, p] of r.tracks) if (!(p in td.dates)) { td.dates[p] = localDay; stamped++; }
+for (const r of records) for (const [, p] of r.tracks) if (!(p in td.dates)) { td.dates[p] = today; stamped++; }
 if (stamped) writeFileSync(TD_FILE, JSON.stringify(td, null, 1) + "\n");
 const newVideo = VIDEOS.reduce((a, v) => (v.uploaded >= a.uploaded ? v : a));
 let newSong = null;
