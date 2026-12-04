@@ -30,15 +30,19 @@ const icon = (href, label, k, extra = "") =>
   `<a href="${href}" target="_blank" rel="noopener" aria-label="${label}" title="${label}"${extra}><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="${ICONS[k]}"/></svg></a>`;
 const GA = "G-CT6DLJGNE0";
 const { records } = JSON.parse(readFileSync(join(ROOT, "content/records.json"), "utf8"));
-const { cast } = JSON.parse(readFileSync(join(ROOT, "content/cast.json"), "utf8"));
+const { cast, groups } = JSON.parse(readFileSync(join(ROOT, "content/cast.json"), "utf8"));
 const { posts } = JSON.parse(readFileSync(join(ROOT, "content/posts.json"), "utf8"));
-// A singer gets a member page (/voices/<slug>/) once she has a full bio; until then links go to her card on /about/.
+// The band (2026-12-04, was /voices/): a singer gets a page at /band/<slug>/ once she has a full bio, until then
+// links go to her card on /band/. Person URLs stay flat so a solo record never moves them; a group (cast.json
+// `groups`) has its own page at /band/<group>/, and a member's `group` names it.
 const hasPage = (c) => Boolean(c.bioFull);
-const voiceHref = (slug) => {
+const bandHref = (slug) => {
+  if (groups.some((g) => g.slug === slug)) return `/band/${slug}/`;
   const c = cast.find((x) => x.slug === slug);
   if (!c) throw new Error(`unknown cast slug ${slug}`);
-  return hasPage(c) ? `/voices/${slug}/` : `/about/#${slug}`;
+  return hasPage(c) ? `/band/${slug}/` : `/band/#${slug}`;
 };
+for (const g of groups) for (const m of g.members) if (cast.find((c) => c.slug === m)?.group !== g.slug) throw new Error(`cast.json: ${m} is not marked group ${g.slug}`);
 
 const fmtDate = (d) => new Date(d + "T12:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -109,7 +113,7 @@ const VIDEOS = [
     llms: "three calico cat women, a 1960s dream car, alien cats and a firelit desert temple club, in a 1960s Italian sci-fi look",
     alt: "Three calico cat women riding in a cream open-top sports car across red dunes at sunset, one standing with her arms spread wide, a still from the music video",
     card: "The music video. Three calico cat women, a 1960s dream car, a pack of alien cats and a desert temple club that comes down around them.",
-    credits: [["Music", "Chemtrails"], ["Synth and voice", "Ocra", "ocra"], ["Bass, and the wheel", "Tegola", "tegola"], ["Tapes and percussion", "Salvia", "salvia"]],
+    credits: [["Music", "Chemtrails"], ["Band", "The Calico Signal", "the-calico-signal"], ["Synth and voice", "Ocra", "ocra"], ["Bass, and the wheel", "Tegola", "tegola"], ["Tapes and percussion", "Salvia", "salvia"]],
     madeWith: "AI-generated footage, edited by hand. The song was made with Suno.",
   },
   {
@@ -346,6 +350,7 @@ function layout({ title, description, path, jsonld, body, home = false, ogType =
     <div class="nav-links">
       <a href="/#video">Video</a>
       <a href="/#records">Records</a>
+      <a href="/band/">Band</a>
       <a href="/#signal">The Signal</a>
       <a href="/about/">About</a>
       <a href="${SC_USER}" target="_blank" rel="noopener">SoundCloud ↗</a>
@@ -580,8 +585,8 @@ const videoPages = VIDEOS.map((v) => {
           <p>${esc(v.desc)}</p>
           <dl class="glance">
             ${v.credits.map(([k, val, bio]) => {
-              // optional third item: a cast.json slug, linking the name to her member page (or roster card)
-              return `<dt>${esc(k)}</dt><dd>${bio ? `<a href="${voiceHref(bio)}">${esc(val)}</a>` : esc(val)}</dd>`;
+              // optional third item: a cast.json person or group slug, linking the name to its band page
+              return `<dt>${esc(k)}</dt><dd>${bio ? `<a href="${bandHref(bio)}">${esc(val)}</a>` : esc(val)}</dd>`;
             }).join("\n            ")}
             <dt>Length</dt><dd>${v.length}</dd>
             <dt>Released</dt><dd>2026</dd>
@@ -612,30 +617,30 @@ const videoPages = VIDEOS.map((v) => {
   return html;
 });
 
-// ---------- about page: The Gamecat, then the voices (2026-12-01) ----------
-// Replaced the home About section and the hidden /voices/ page (vercel.json redirects /voices/ to /about/#voices).
+// ---------- shared bits for /about/ and /band/ ----------
 const ABOUT_PATH = "/about/";
-const voiceCards = cast.filter((c) => c.slug !== "the-gamecat").map((c) => {
-  const vids = c.videos.map((slug) => VIDEOS.find((v) => v.slug === slug) ?? (() => { throw new Error(`cast.json: unknown video ${slug}`); })());
-  const heard = vids.length
-    ? vids.map((v) => `<a href="${v.path}">${esc(v.song)}</a>`).join(", ")
-    : `<a href="/#records">Every record</a>`;
-  const img = c.img ?? `/assets/cast/${c.slug}.webp`;
-  return `
-      <article class="voice" id="${c.slug}">
-        <img src="${img}" alt="${esc(c.alt)}" width="640" height="640" loading="lazy" decoding="async">
-        <div class="voice-text">
-          <p class="kicker">${esc(c.role)}</p>
-          <h2>${esc(c.name)}</h2>
-          <p>${esc(c.bio)}</p>
-          <p class="voice-heard"><span>Heard on</span> ${heard}</p>${hasPage(c) ? `
-          <p class="voice-more"><a class="btn-link" href="/voices/${c.slug}/">Read the full story →</a></p>` : ""}
-        </div>
-      </article>`;
-}).join("");
+const BAND_PATH = "/band/";
+const people = cast.filter((c) => c.slug !== "the-gamecat");
+const imgOf = (c) => c.img ?? `/assets/cast/${c.slug}.webp`;
+const vidsOf = (o) => o.videos.map((slug) => VIDEOS.find((v) => v.slug === slug) ?? (() => { throw new Error(`cast.json: unknown video ${slug}`); })());
+const heardOn = (o) => {
+  const vids = vidsOf(o);
+  return vids.length ? vids.map((v) => `<a href="${v.path}">${esc(v.song)}</a>`).join(", ") : `<a href="/#records">Every record</a>`;
+};
+const groupOf = (c) => c.group && groups.find((g) => g.slug === c.group);
+const membersOf = (g) => g.members.map((m) => cast.find((c) => c.slug === m));
+const roleOf = (c) => (c.group ? c.role.replace(/^.*? · /, "") : c.role); // the group shows on its own
+const accent = (c) => (c.accent ? ` style="--accent:${c.accent}"` : "");
+// One-color logo SVGs drawn as a CSS mask, so they take the text color (and never clash on clipPath ids).
+const logo = (src, cls) => `<span class="cs-logo ${cls}" style="--logo:url(${src})" aria-hidden="true"></span>`;
+const faces = (list, current) => `<ul class="faces">${list.map((c) => `
+          <li${accent(c)}><a href="${bandHref(c.slug)}"${c.slug === current ? ' aria-current="page"' : ""}><img src="${imgOf(c)}" alt="" width="640" height="640" loading="lazy" decoding="async"><span class="faces-n">${esc(c.name)}</span><span class="faces-r">${esc(roleOf(c))}</span></a></li>`).join("")}
+        </ul>`;
+
+// ---------- about page: The Gamecat, then a way into the band (2026-12-01; voices moved to /band/ 2026-12-04) ----------
 const aboutPage = layout({
-  title: "About Chemtrails: The Gamecat and the Voices",
-  description: "The musician behind Chemtrails, a synth-rock project from Portland, Oregon, and the singers on the records: Zora Kael, Maren, Ocra, Tegola and Salvia.",
+  title: "About Chemtrails: The Gamecat and the Band",
+  description: "The musician behind Chemtrails, a synth-rock project from Portland, Oregon, and the band on the records: Zora Kael, Maren and The Calico Signal.",
   path: ABOUT_PATH,
   ogType: "website",
   body: `
@@ -667,11 +672,12 @@ const aboutPage = layout({
     </section>
     <section class="section" id="voices">
       <div class="sec-head">
-        <p class="kicker">The voices</p>
+        <p class="kicker">The band</p>
         <h2>Who's singing.</h2>
         <p class="sec-sub">Every song is a transmission, and somebody has to carry it. These are the voices on the records and in the videos.</p>
       </div>
-      <div class="voices">${voiceCards}
+      <div class="about-band">${faces(people)}
+        <p><a class="btn btn-line" href="${BAND_PATH}">Meet the band →</a></p>
       </div>
     </section>
   </main>`,
@@ -680,39 +686,31 @@ const aboutPage = layout({
 mkdirSync(join(ROOT, "about"), { recursive: true });
 writeFileSync(join(ROOT, "about", "index.html"), aboutPage);
 
-// ---------- member pages: /voices/<slug>/, one per singer with a full bio ----------
-// noindex, not in the sitemap. Sections with no data are left out.
-// Optional cast.json fields: `intro` {yt, poster, length} for the self-intro video,
-// `interview` [{q, a}] (the transcript) and `interviewAudio` (an mp3 path).
+// ---------- the band: /band/ (hub), /band/<group>/, /band/<slug>/ (2026-12-04, replaces /voices/) ----------
+// Optional cast.json fields: `intro` {yt, poster, length} for a self-intro video (a group's `intro` is its interview),
+// `interview` [{q, a}] (the transcript) and `interviewAudio` (an mp3 path). Sections with no data are left out.
 for (const p of posts) {
-  for (const s of p.cast) voiceHref(s); // throws on an unknown slug
+  for (const s of p.cast) bandHref(s); // throws on an unknown slug
   if (p.video && !VIDEOS.some((v) => v.slug === p.video)) throw new Error(`posts.json: unknown video ${p.video}`);
   for (const k of Object.keys(p.links)) if (!ICONS[k]) throw new Error(`posts.json: no icon for ${k}`);
 }
-// Bio prose: blank lines split paragraphs; [Name](/voices/...) becomes a link; a paragraph that opens with a quote is a pull quote.
+// Bio prose: blank lines split paragraphs; [Name](/band/...) becomes a link; a paragraph that opens with a quote is a pull quote.
 const prose = (t) => t.split(/\n\n+/).map((para) => {
-  const h = esc(para).replace(/\[([^\]]+)\]\((\/voices\/[^)\s]*)\)/g, (_, txt, href) => `<a href="${href}">${txt}</a>`);
+  const h = esc(para).replace(/\[([^\]]+)\]\((\/band\/[^)\s]*)\)/g, (_, txt, href) => `<a href="${href}">${txt}</a>`);
   return h.startsWith("&quot;") || h.startsWith("“") ? `<p class="mp-quote">${h}</p>` : `<p>${h}</p>`;
 }).join("\n          ");
-const memberPages = cast.filter(hasPage).map((c) => {
-  const path = `/voices/${c.slug}/`;
-  const first = c.name.split(" ")[0];
-  const vids = c.videos.map((s) => VIDEOS.find((v) => v.slug === s));
-  const img = c.img ?? `/assets/cast/${c.slug}.webp`;
-  const heard = vids.length ? vids.map((v) => `<a href="${v.path}">${esc(v.song)}</a>`).join(", ") : `<a href="/#records">Every record</a>`;
-  const seen = posts.filter((p) => p.cast.includes(c.slug)).sort((a, b) => b.date.localeCompare(a.date));
-  const sec = (title, inner) => `
-      <section class="mp-sec">
+const sec = (title, inner, id = "") => `
+      <section class="mp-sec"${id ? ` id="${id}"` : ""}>
         <h2 class="mp-h">${title}</h2>${inner}
       </section>`;
-  const intro = c.intro ? sec(`Meet ${esc(first)}`, `
-        <div class="vp-player" id="vp-player" data-yt="${c.intro.yt}" data-title="${esc(`Meet ${c.name}`)}" data-video="${c.slug}-intro">
-          <button type="button" class="ns-poster" data-vp-play aria-label="Play ${esc(c.name)}'s introduction">
-            <img src="${c.intro.poster}" alt="${esc(c.name)} introducing herself" width="1280" height="720" decoding="async">
-            <span class="ns-play" aria-hidden="true">▶</span><span class="ns-time" aria-hidden="true">${c.intro.length}</span>
+const introSec = (o, title, id = "") => o.intro ? sec(title, `
+        <div class="vp-player" id="vp-player" data-yt="${o.intro.yt}" data-title="${esc(`Meet ${o.name}`)}" data-video="${o.slug}-intro">
+          <button type="button" class="ns-poster" data-vp-play aria-label="Play ${esc(o.name)}'s introduction">
+            <img src="${o.intro.poster}" alt="${esc(o.name)} introducing ${o.members ? "themselves" : "herself"}" width="1280" height="720" decoding="async">
+            <span class="ns-play" aria-hidden="true">▶</span><span class="ns-time" aria-hidden="true">${o.intro.length}</span>
           </button>
-        </div>`) : "";
-  const onRecords = vids.length ? sec("On the records", `
+        </div>`, id) : "";
+const recordsSec = (vids) => vids.length ? sec("On the records", `
         <div class="mp-grid">${vids.map((v) => `
           <a class="mp-card" href="${v.path}">
             <img src="${v.poster}" alt="${esc(v.alt)}" width="1280" height="720" loading="lazy" decoding="async">
@@ -720,7 +718,9 @@ const memberPages = cast.filter(hasPage).map((c) => {
             <span class="mp-card-m">Music video · ${v.length}</span>
           </a>`).join("")}
         </div>`) : "";
-  const social = seen.length ? sec("Seen on social", `
+const socialSec = (slugs) => {
+  const seen = posts.filter((p) => p.cast.some((s) => slugs.includes(s))).sort((a, b) => b.date.localeCompare(a.date));
+  return seen.length ? sec("Seen on social", `
         <div class="mp-grid mp-grid--reels">${seen.map((p) => {
           const v = p.video && VIDEOS.find((x) => x.slug === p.video);
           const src = p.img ?? v.poster;
@@ -733,46 +733,162 @@ const memberPages = cast.filter(hasPage).map((c) => {
           </article>`;
         }).join("")}
         </div>`) : "";
+};
+const pages = []; // { path, html }
+const writePage = (path, html) => {
+  mkdirSync(join(ROOT, path), { recursive: true });
+  writeFileSync(join(ROOT, path, "index.html"), html);
+  pages.push({ path, html });
+};
+
+// The hub: solo singers as cards, then each group as one block with its three faces.
+const soloCard = (c) => `
+      <article class="voice" id="${c.slug}">
+        <img src="${imgOf(c)}" alt="${esc(c.alt)}" width="640" height="640" loading="lazy" decoding="async">
+        <div class="voice-text">
+          <p class="kicker">${esc(c.role)}</p>
+          <h2>${esc(c.name)}</h2>
+          <p>${esc(c.bio)}</p>
+          <p class="voice-heard"><span>Heard on</span> ${heardOn(c)}</p>${hasPage(c) ? `
+          <p class="voice-more"><a class="btn-link" href="${bandHref(c.slug)}">Read the full story →</a></p>` : ""}
+        </div>
+      </article>`;
+const groupBlock = (g) => `
+      <article class="cs-block" id="${g.slug}">
+        <a class="cs-block-logo" href="${bandHref(g.slug)}" aria-label="${esc(g.name)}">${logo(g.logo, "cs-logo--stacked")}</a>
+        <div class="voice-text">
+          <p class="kicker">${esc(g.presents)}</p>
+          <h2>${esc(g.name)}</h2>
+          <p>${esc(g.bio)}</p>
+          <p class="voice-heard"><span>Heard on</span> ${heardOn(g)}</p>
+          <div class="rec-actions">
+            <a class="btn btn-solid" href="${bandHref(g.slug)}">Meet the band</a>
+            <a class="btn btn-line" href="${bandHref(g.slug)}#interview">▶&nbsp;&nbsp;The interview · ${g.intro.length}</a>
+          </div>
+        </div>
+        ${faces(membersOf(g))}
+      </article>`;
+const listed = [...people.filter((c) => !c.group), ...groups];
+writePage(BAND_PATH, layout({
+  title: `The Band: ${people.filter((c) => !c.group).map((c) => c.name).join(", ")} and ${groups.map((g) => g.name).join(", ")} | Chemtrails`,
+  description: `Who sings on Chemtrails records and videos: ${people.filter((c) => !c.group).map((c) => c.name).join(", ")}, and ${groups.map((g) => `${g.name} (${membersOf(g).map((c) => c.name).join(", ")})`).join(", ")}.`,
+  path: BAND_PATH,
+  ogType: "website",
+  body: `
+  <main class="voices-page band-page">
+    <section class="section" id="band">
+      <div class="sec-head">
+        <p class="kicker">The band</p>
+        <h1 class="vp-title">Who's singing.</h1>
+        <p class="sec-sub">Every song is a transmission, and somebody has to carry it. These are the voices on the records and in the videos.</p>
+      </div>
+      <div class="voices">${people.filter((c) => !c.group).map(soloCard).join("")}${groups.map(groupBlock).join("")}
+      </div>
+      <p class="band-foot">Every record starts with <a href="${ABOUT_PATH}">The Gamecat</a>, who writes and produces them.</p>
+    </section>
+  </main>`,
+  jsonld: { "@context": "https://schema.org", "@graph": [
+    { "@type": "CollectionPage", url: SITE + BAND_PATH, name: "The Chemtrails band", about: { "@id": BAND_ID },
+      mainEntity: { "@type": "ItemList", itemListElement: listed.map((o, i) => ({ "@type": "ListItem", position: i + 1, name: o.name, url: SITE + bandHref(o.slug) })) } },
+    crumbs([["Chemtrails", "/"], ["The Band", BAND_PATH]]),
+  ] },
+}));
+
+// A group's page: logo, the interview, the members, the story.
+for (const g of groups) {
+  const path = bandHref(g.slug);
+  const members = membersOf(g);
+  const body = `
+  <main class="member-page group-page">
+    <section class="section">
+      <div class="mp">
+        <header class="voice mp-head cs-head">
+          ${logo(g.logo, "cs-logo--stacked")}
+          <div class="voice-text">
+            <p class="kicker">${esc(g.presents)}</p>
+            <h1 class="vp-title">${esc(g.name)}</h1>
+            <p>${esc(g.bio)}</p>
+            <p class="voice-heard"><span>Heard on</span> ${heardOn(g)}</p>
+          </div>
+        </header>${introSec(g, "Meet the band", "interview")}${sec("The three", faces(members))}${sec("The band's story", `
+        <div class="mp-prose">
+          ${prose(g.bioFull)}
+        </div>`)}${recordsSec(vidsOf(g))}${socialSec([g.slug, ...g.members])}
+        <p class="mp-back"><a class="btn-link" href="${BAND_PATH}">The whole band</a></p>
+      </div>
+    </section>
+  </main>`;
+  writePage(path, layout({
+    title: `${g.name}: ${members.map((c) => c.name).join(", ").replace(/, ([^,]*)$/, " and $1")} | Chemtrails`,
+    description: g.bio.split(/(?<=[.!?])\s+/).slice(0, 2).join(" "),
+    path,
+    ogType: "profile",
+    body,
+    jsonld: { "@context": "https://schema.org", "@graph": [
+      { "@type": "MusicGroup", "@id": SITE + path + "#group", name: g.name, url: SITE + path, description: g.bio, image: SITE + g.intro.poster,
+        parentOrganization: { "@id": BAND_ID }, member: members.map((c) => ({ "@type": "Person", name: c.name, url: SITE + bandHref(c.slug) })) },
+      crumbs([["Chemtrails", "/"], ["The Band", BAND_PATH], [g.name, path]]),
+    ] },
+  }));
+}
+
+// A singer's page. Group members get a switcher to their bandmates and a panel that points to the group interview.
+for (const c of cast.filter(hasPage)) {
+  const path = bandHref(c.slug);
+  const first = c.name.split(" ")[0];
+  const g = groupOf(c);
+  const mates = g ? membersOf(g).filter((m) => m.slug !== c.slug) : [];
+  const switcher = g ? `
+        <nav class="cs-switch" aria-label="${esc(g.name)}">
+          <a class="cs-switch-home" href="${bandHref(g.slug)}">${logo(g.icon, "cs-logo--icon")}<span>${esc(g.name)}</span></a>${faces(membersOf(g), c.slug)}
+        </nav>` : "";
+  const withGroup = g ? sec(`With ${esc(g.name)}`, `
+        <div class="cs-panel">
+          <a class="ns-poster" href="${bandHref(g.slug)}#interview" aria-label="Watch the ${esc(g.name)} interview (${g.intro.length})"><img src="${g.intro.poster}" alt="" width="1280" height="720" loading="lazy" decoding="async"><span class="ns-play" aria-hidden="true">▶</span><span class="ns-time" aria-hidden="true">${g.intro.length}</span></a>
+          <div>
+            <p>${esc(first)} plays in ${esc(g.name)} with ${mates.map((m) => `<a href="${bandHref(m.slug)}">${esc(m.name)}</a>`).join(" and ")}. The three of them sat down together for one interview, and it lives on the band page.</p>
+            <div class="rec-actions">
+              <a class="btn btn-solid" href="${bandHref(g.slug)}#interview">▶&nbsp;&nbsp;Watch the interview</a>
+              <a class="btn-link" href="${bandHref(g.slug)}">The band page</a>
+            </div>
+          </div>
+        </div>`) : "";
   const interview = c.interview?.length ? sec("In conversation", `${c.interviewAudio ? `
         <audio class="mp-audio" controls preload="none" src="${c.interviewAudio}"></audio>` : ""}
         <dl class="mp-qa">${c.interview.map(({ q, a }) => `
           <dt>${esc(q)}</dt><dd>${esc(a)}</dd>`).join("")}
         </dl>`) : "";
   const body = `
-  <main class="member-page">
+  <main class="member-page"${accent(c)}>
     <section class="section">
-      <div class="mp">
+      <div class="mp">${switcher}
         <header class="voice mp-head">
-          <img src="${img}" alt="${esc(c.alt)}" width="640" height="640" fetchpriority="high" decoding="async">
+          <img src="${imgOf(c)}" alt="${esc(c.alt)}" width="640" height="640" fetchpriority="high" decoding="async">
           <div class="voice-text">
             <p class="kicker">${esc(c.role)}</p>
             <h1 class="vp-title">${esc(c.name)}</h1>
-            <p class="voice-heard"><span>Heard on</span> ${heard}</p>
+            <p class="voice-heard"><span>Heard on</span> ${heardOn(c)}</p>
           </div>
-        </header>${intro}${sec(`${esc(first)}'s story`, `
+        </header>${introSec(c, `Meet ${esc(first)}`)}${withGroup}${sec(`${esc(first)}'s story`, `
         <div class="mp-prose">
           ${prose(c.bioFull)}
-        </div>`)}${onRecords}${social}${interview}
-        <p class="mp-back"><a class="btn-link" href="/about/#voices">All the voices</a></p>
+        </div>`)}${recordsSec(vidsOf(c))}${socialSec([c.slug, ...(g ? [g.slug] : [])])}${interview}
+        <p class="mp-back">${g ? `<a class="btn-link" href="${bandHref(g.slug)}">${esc(g.name)}</a>` : ""}<a class="btn-link" href="${BAND_PATH}">The whole band</a></p>
       </div>
     </section>
   </main>`;
-  const html = layout({
-    title: `${c.name} | The Voices | Chemtrails`,
+  writePage(path, layout({
+    title: g ? `${c.name} of ${g.name} | Chemtrails` : `${c.name} | The Band | Chemtrails`,
     description: c.bio.split(/(?<=[.!?])\s+/).slice(0, 2).join(" "),
     path,
     ogType: "profile",
-    noindex: true,
     body,
-    jsonld: { "@context": "https://schema.org", "@graph": [crumbs([["Chemtrails", "/"], ["About", ABOUT_PATH], [c.name, path]])] },
-  });
-  mkdirSync(join(ROOT, "voices", c.slug), { recursive: true });
-  writeFileSync(join(ROOT, "voices", c.slug, "index.html"), html);
-  return { path, html };
-});
+    jsonld: { "@context": "https://schema.org", "@graph": [crumbs([["Chemtrails", "/"], ["The Band", BAND_PATH], ...(g ? [[g.name, bandHref(g.slug)]] : []), [c.name, path]])] },
+  }));
+}
 
 // ---------- sitemap + llms.txt ----------
-const urls = ["/", ABOUT_PATH, ...VIDEOS.map((v) => v.path), ...records.map((r) => `/records/${r.slug}/`)];
+const urls = ["/", ABOUT_PATH, ...pages.map((p) => p.path), ...VIDEOS.map((v) => v.path), ...records.map((r) => `/records/${r.slug}/`)];
 writeFileSync(
   join(ROOT, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls
@@ -795,7 +911,9 @@ writeFileSync(
 ## Pages
 
 - [Chemtrails home](${SITE}/): the records, the music videos and merch
-- [About](${SITE}/about/): the musician behind Chemtrails and the singers on the records
+- [About](${SITE}/about/): the musician behind Chemtrails
+- [The band](${SITE}${BAND_PATH}): the singers on the records and in the videos
+${listed.map((o) => `- [${o.name}](${SITE}${bandHref(o.slug)}): ${o.members ? `a trio under the Chemtrails name, ${membersOf(o).map((c) => `${c.name} (${roleOf(c).toLowerCase()})`).join(", ")}` : o.role.toLowerCase()}`).join("\n")}
 ${VIDEOS.map((v) => `- [${v.song} (official music video${v.by === "Chemtrails" ? "" : ", " + v.by})](${SITE}${v.path}): ${v.llms}, ${v.length}, with credits and links to the song`).join("\n")}
 
 ## Records (streamable on the site, hosted on SoundCloud)
@@ -821,13 +939,14 @@ The artist behind Chemtrails is a West Coast musician and producer born on the O
 );
 
 // Fail loudly on a broken internal link.
-const known = new Set(["/", ABOUT_PATH, ...memberPages.map((m) => m.path), ...VIDEOS.map((v) => v.path), ...records.map((r) => `/records/${r.slug}/`)]);
-for (const html of [home, aboutPage, ...memberPages.map((m) => m.html), ...videoPages,...records.map((r) => readFileSync(join(ROOT, "records", r.slug, "index.html"), "utf8"))]) {
+const known = new Set(["/", ABOUT_PATH, ...pages.map((m) => m.path), ...VIDEOS.map((v) => v.path), ...records.map((r) => `/records/${r.slug}/`)]);
+for (const html of [home, aboutPage, ...pages.map((m) => m.html), ...videoPages,...records.map((r) => readFileSync(join(ROOT, "records", r.slug, "index.html"), "utf8"))]) {
   for (const [, href] of html.matchAll(/href="(\/[^"#?]*)/g)) {
     if (!/\.\w+$/.test(href) && !known.has(href)) throw new Error(`broken internal link: ${href}`);
   }
-  for (const [, slug] of html.matchAll(/href="\/about\/#([^"]+)"/g)) {
-    if (slug !== "voices" && !cast.some((c) => c.slug === slug)) throw new Error(`broken about anchor: #${slug}`);
+  for (const [, page, slug] of html.matchAll(/href="(\/[^"#]*)#([^"]+)"/g)) {
+    const target = pages.find((m) => m.path === page)?.html ?? (page === ABOUT_PATH ? aboutPage : page === "/" ? home : null);
+    if (target && !target.includes(`id="${slug}"`)) throw new Error(`broken anchor: ${page}#${slug}`);
   }
 }
 console.log(`built: ${urls.length} pages (incl. ${VIDEOS.length} video pages), ${records.length} records, ${total} tracks`);

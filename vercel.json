@@ -1,7 +1,9 @@
 {
   "redirects": [
-    { "source": "/voices", "destination": "/about/#voices", "permanent": true },
-    { "source": "/voices/", "destination": "/about/#voices", "permanent": true }
+    { "source": "/voices", "destination": "/band/", "permanent": true },
+    { "source": "/voices/", "destination": "/band/", "permanent": true },
+    { "source": "/voices/:slug", "destination": "/band/:slug/", "permanent": true },
+    { "source": "/voices/:slug/", "destination": "/band/:slug/", "permanent": true }
   ],
   "headers": [
     {

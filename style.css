@@ -83,7 +83,7 @@ h2 {
 }
 .nav-links a:hover { color: var(--ochre); }
 @media (max-width: 700px) {
-  .nav-links a:not(:last-child):not(:first-child):not([href="/about/"]) { display: none; }
+  .nav-links a:not(:last-child):not(:first-child):not([href="/about/"]):not([href="/band/"]) { display: none; }
   .nav-links { gap: 12px; }
   .nav { gap: 14px; }
   .nav-links a { white-space: nowrap; letter-spacing: 0.12em; }
@@ -585,3 +585,62 @@ a.mp-card:hover .mp-card-t { color: var(--ochre); }
 .mp-grid--reels { grid-template-columns: repeat(auto-fill, minmax(min(140px, 100%), 1fr)); max-width: 760px; }
 .mp-grid--reels img { aspect-ratio: 9 / 16; }
 .mp-grid--reels .mp-card-t { font-size: 20px; }
+
+/* the band: /band/, group pages, faces, the member switcher (2026-12-04) */
+.mp-head:nth-child(even) { grid-template-columns: minmax(200px, 320px) 1fr; }
+.mp-head:nth-child(even) img { order: 0; transform: rotate(-2deg); }
+.band-page .sec-head .vp-title { margin-top: 14px; }
+.band-foot { max-width: 1100px; margin: clamp(56px, 8vw, 96px) auto 0; color: var(--bone-dim); }
+.band-foot a { color: var(--bone); text-decoration-color: var(--ochre); text-underline-offset: 3px; }
+.band-foot a:hover { color: var(--ochre); }
+/* one-color logo SVGs as a mask, so they take currentColor */
+.cs-logo { display: block; background: currentColor; -webkit-mask: var(--logo) center / contain no-repeat; mask: var(--logo) center / contain no-repeat; }
+.cs-logo--stacked { width: 100%; aspect-ratio: 944 / 1290; }
+.cs-logo--icon { width: 28px; aspect-ratio: 1; flex: none; }
+/* a group on the hub: logo and text, then its faces along the bottom */
+.cs-block { display: grid; grid-template-columns: minmax(160px, 240px) 1fr; gap: clamp(24px, 5vw, 64px); align-items: center; padding: clamp(24px, 4vw, 48px); border: 1px solid var(--line); background: var(--ink-2); }
+.cs-block-logo { display: block; color: var(--bone); transition: color 0.2s; }
+.cs-block-logo:hover { color: var(--ochre); }
+.cs-block h2 { margin: 12px 0 18px; font-size: clamp(40px, 6vw, 84px); overflow-wrap: anywhere; }
+.cs-block > .faces { grid-column: 1 / -1; }
+/* faces: portrait links, each underlined in her scarf color */
+.faces { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr)); gap: clamp(16px, 3vw, 28px); }
+.faces a { display: block; color: var(--bone); text-decoration: none; }
+.faces img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border: 4px solid var(--bone); border-bottom: 6px solid var(--accent, var(--ochre)); filter: sepia(0.2) saturate(0.95); transition: filter 0.3s, transform 0.25s; }
+.faces a:hover img, .faces a:focus-visible img { filter: none; transform: translateY(-4px) rotate(-1deg); }
+.faces-n { display: block; margin-top: 10px; font-family: var(--display); text-transform: uppercase; font-size: 22px; line-height: 1.05; }
+.faces a:hover .faces-n { color: var(--accent, var(--ochre)); }
+.faces-r { display: block; margin-top: 4px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--bone-dim); }
+.about-band { max-width: 1100px; margin-inline: auto; }
+.about-band > p { margin-top: clamp(28px, 4vw, 44px); }
+/* a group's page: the logo sits where the portrait would */
+.cs-head .cs-logo { color: var(--bone); max-width: 260px; }
+/* the switcher on a member's page: group icon, then the three, hers lit */
+.cs-switch { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 24px; margin-bottom: clamp(28px, 4vw, 48px); padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+.cs-switch-home { display: inline-flex; align-items: center; gap: 10px; color: var(--bone); text-decoration: none; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 500; }
+.cs-switch-home:hover { color: var(--ochre); }
+.cs-switch .faces { display: flex; flex-wrap: wrap; gap: 10px; }
+.cs-switch .faces a { display: flex; align-items: center; gap: 8px; padding: 4px 14px 4px 4px; border: 1px solid var(--line); border-radius: 999px; transition: border-color 0.2s; }
+.cs-switch .faces a:hover { border-color: var(--accent); }
+.cs-switch .faces img { width: 32px; border: 0; border-radius: 50%; box-shadow: 0 0 0 2px var(--accent); }
+.cs-switch .faces a:hover img { transform: none; }
+.cs-switch .faces-n { margin: 0; font-size: 15px; }
+.cs-switch .faces-r { display: none; }
+.cs-switch [aria-current="page"] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 18%, transparent); }
+/* the group panel on a member's page */
+.cs-panel { display: grid; grid-template-columns: minmax(220px, 380px) 1fr; gap: clamp(20px, 4vw, 48px); align-items: center; }
+.cs-panel p { color: var(--bone-dim); font-size: 17px; max-width: 52ch; margin-bottom: 20px; }
+.cs-panel p a { color: var(--bone); text-decoration-color: var(--ochre); text-underline-offset: 3px; }
+.cs-panel p a:hover { color: var(--ochre); }
+.cs-panel .ns-play { width: 64px; height: 64px; font-size: 22px; }
+.mp-back { display: flex; flex-wrap: wrap; gap: 14px 28px; }
+/* her scarf color on her own page */
+.member-page[style] .mp-head .kicker, .member-page[style] .voice-heard span { color: var(--accent); }
+.member-page[style] .mp-prose .mp-quote { border-left-color: var(--accent); }
+@media (max-width: 760px) {
+  .cs-block, .cs-panel, .mp-head:nth-child(even) { grid-template-columns: 1fr; }
+  .cs-block-logo, .cs-head .cs-logo { max-width: 170px; }
+}
+@media (prefers-reduced-motion: reduce) { .faces img, .cs-switch .faces a { transition: none; } }
+/* four nav links overflow a 375px phone by ~30px: Band takes Video's spot (the hero has its own Watch button) */
+@media (max-width: 480px) { .nav-links a[href="/#video"] { display: none; } }
