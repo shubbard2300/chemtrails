@@ -1,6 +1,36 @@
 {
  "records": [
   {
+   "slug": "the-calico-signal",
+   "title": "This Is The Calico Signal",
+   "by": "The Calico Signal",
+   "year": "2026",
+   "genre": "Dance & EDM",
+   "wash": "#385d63",
+   "sc": "https://soundcloud.com/chemtrails/sets/the-calico-signal",
+   "total": "15:43",
+   "desc": "Chemtrails presents The Calico Signal: Ocra, Tegola and Salvia. Four songs of peak-time rave synths, acid arpeggios and heavy four-on-the-floor, written for the warehouse at 3 a.m. and the drive home after.",
+   "tracks": [
+    [
+     "Ménage à Bass",
+     "/chemtrails/menage-a-bass",
+     "menage-a-bass"
+    ],
+    [
+     "The Signal Came Back (Tonight)",
+     "/chemtrails/thesignalcameback-tonight"
+    ],
+    [
+     "Coastal Cathedral",
+     "/chemtrails/coastal-cathedral-14"
+    ],
+    [
+     "Tonight",
+     "/chemtrails/tonight-61"
+    ]
+   ]
+  },
+  {
    "slug": "loose-transmissions",
    "title": "Loose Transmissions",
    "by": "",
@@ -8,24 +38,16 @@
    "genre": "Electronic",
    "wash": "#6a2e1e",
    "sc": "https://soundcloud.com/chemtrails/sets/loose-transmissions",
-   "total": "45:42",
-   "desc": "Twelve songs that don’t belong to a record yet. Cosmic disco next to trip-hop, a G-funk detour, blues-rock played straight, a few ballads.\n\nEvery song is a little transmission. These are the loose ones. Hit shuffle.",
+   "total": "39:23",
+   "desc": "Ten songs that don’t belong to a record yet. Cosmic disco next to trip-hop, a G-funk detour, blues-rock played straight, a few ballads.\n\nEvery song is a little transmission. These are the loose ones. Hit shuffle.",
    "tracks": [
     [
      "Parallel Dimension",
      "/chemtrails/parallel-dimension-46"
     ],
     [
-     "Cooking up Chaos",
-     "/chemtrails/cooking-up-chaos-15"
-    ],
-    [
      "Blue Line",
      "/chemtrails/blue-line-8"
-    ],
-    [
-     "Blue Plate @ 27",
-     "/chemtrails/blue-plate-27-9"
     ],
     [
      "Bears, Beets & Battlestar Galactica",
@@ -44,11 +66,6 @@
      "/chemtrails/ginger-garden-24"
     ],
     [
-     "Ménage à Bass",
-     "/chemtrails/menage-a-bass",
-     "menage-a-bass"
-    ],
-    [
      "One Count Of Conspiracy, Seven Counts Of ...",
      "/chemtrails/one-count-of-conspiracy-seven"
     ],
@@ -59,6 +76,10 @@
     [
      "I-5 NORTH",
      "/chemtrails/i-5-north"
+    ],
+    [
+     "Escaping",
+     "/chemtrails/escaping"
     ]
    ]
   },
@@ -195,8 +216,21 @@
      "/chemtrails/silk-smoke-wishes-51"
     ],
     [
+     "Gravity's Silence",
+     "/chemtrails/gravitys-silence-25"
+    ],
+    [
+     "The Last Space Boat To Mars (Instrumental)",
+     "/chemtrails/the-last-space-boat-to-mars-instrumental-55"
+    ],
+    [
      "Imperial Funk",
      "/chemtrails/imperial-funk-29"
+    ],
+    [
+     "Mirror Girl",
+     "/chemtrails/mirror-girl-38",
+     "mirror-girl"
     ],
     [
      "Dancing Under the Sun",
@@ -207,33 +241,20 @@
      "/chemtrails/paper-bag-teeth-45"
     ],
     [
-     "The Last Space Boat To Mars (Instrumental)",
-     "/chemtrails/the-last-space-boat-to-mars-instrumental-55"
-    ],
-    [
      "Pista a Waikiki",
      "/chemtrails/pista-a-waikiki-48"
-    ],
-    [
-     "Mirror Girl",
-     "/chemtrails/mirror-girl-38",
-     "mirror-girl"
     ],
     [
      "Electric Little Heart",
      "/chemtrails/electric-little-heart-20"
     ],
     [
-     "Gravity's Silence",
-     "/chemtrails/gravitys-silence-25"
+     "Solar Groove",
+     "/chemtrails/solar-groove-52"
     ],
     [
      "Orbitz",
      "/chemtrails/orbitz-43"
-    ],
-    [
-     "Solar Groove",
-     "/chemtrails/solar-groove-52"
     ],
     [
      "Chrome Orbit",
@@ -253,12 +274,16 @@
    "genre": "Dream-Pop",
    "wash": "#1b2250",
    "sc": "https://soundcloud.com/chemtrails/sets/spanish-for-night-owls",
-   "total": "32:04",
+   "total": "26:26",
    "desc": "Spanish For Night Owls is less a lesson than a seduction.\nIt lives in that strange, beautiful hour when the city softens, the lights blur, and everything starts to feel a little more cinematic.\n\nBuilt on warm Spanish guitar, smoked-out beats, late-night jazz textures, and vocals that drift between intimacy and mystery, the record feels like a whispered conversation on a rooftop at 1:37 a.m. There’s romance here, but it’s not sweet. It’s moodier than that. More knowing. More electric. Like neon on wet pavement, radio static in the distance, and a language you feel before you fully understand it.\n\nThis is music for insomniacs, lovers, smokers, wanderers, and anyone who’s ever learned more from the night than they did during the day.\n\n\"Spanish For Night Owls\" -  doesn’t ask for perfect fluency.\n\nIt asks you to Stay Awake.",
    "tracks": [
     [
-     "Sailing, With A Horse",
-     "/chemtrails/sailing-with-a-horse-proper-remaster"
+     "Introduction",
+     "/chemtrails/intro"
+    ],
+    [
+     "Velvet Reverberations",
+     "/chemtrails/velvet-reverberations"
     ],
     [
      "Appointment Card In My Pocket",
@@ -267,18 +292,6 @@
     [
      "A Love Story",
      "/chemtrails/a-love-story"
-    ],
-    [
-     "Introduction",
-     "/chemtrails/intro"
-    ],
-    [
-     "My Cat Melted The Sun",
-     "/chemtrails/my-cat-melted-the-sun"
-    ],
-    [
-     "Velvet Reverberations",
-     "/chemtrails/velvet-reverberations"
     ],
     [
      "Fishing Trip",
@@ -345,13 +358,9 @@
    "genre": "Synth-Rock",
    "wash": "#1a2440",
    "sc": "https://soundcloud.com/chemtrails/sets/static-on-highway-101",
-   "total": "1:10:55",
+   "total": "54:09",
    "desc": "Static on Highway 101 captures the tension of traveling after dark along a fog-choked coast, where analog synthesizers and driving 80s rock rhythms collide with brooding alternative textures and a hint of gothic melancholy. Chemtrails balances crisp, nostalgic pulse with hazy distortion and late-night atmosphere, turning the stretch of road into a space between memory, static, and motion.",
    "tracks": [
-    [
-     "Coastal Cathedral",
-     "/chemtrails/coastal-cathedral-14"
-    ],
     [
      "King Tides",
      "/chemtrails/king-tides-33"
@@ -365,24 +374,12 @@
      "/chemtrails/the-creatures-we-are-all-54"
     ],
     [
-     "The Signal Came Back",
-     "/chemtrails/the-signal-came-back-57"
-    ],
-    [
-     "Tonight",
-     "/chemtrails/tonight-61"
-    ],
-    [
      "Pages 1 Through 5",
      "/chemtrails/pages-1-through-5-44"
     ],
     [
      "Velvet Ferrari",
      "/chemtrails/velvet-ferrari-63"
-    ],
-    [
-     "Shot Gun Night",
-     "/chemtrails/shot-gun-night-50"
     ],
     [
      "Winstons & Indian Food",
@@ -403,10 +400,6 @@
     [
      "The World -Jones- Made",
      "/chemtrails/the-world-jones-made-59"
-    ],
-    [
-     "My Mom's Healed Vagina",
-     "/chemtrails/my-moms-healed-vagina-39"
     ],
     [
      "Black Halo Signal",
@@ -479,7 +472,7 @@
    "genre": "Ambient",
    "wash": "#8a3c12",
    "sc": "https://soundcloud.com/chemtrails/sets/theres-music-in-dem-darn-hills",
-   "total": "3:07:24",
+   "total": "2:37:07",
    "desc": "Historic field recordings collide with contemporary production—past and present stitched together with a cold, steady hand. This isn’t nostalgia. It’s excavation: degraded voices, distant rooms, damaged tape, and fragments that were never meant to outlive the moment.\n\nEach track lands like evidence—part document, part séance—where modern drums act as a heartbeat beneath something older that won’t stay quiet. You can hear the air in the room, the warble of the reel, the ghost of a sentence cut off mid-thought. Memory becomes texture. Silence becomes threat. The closer you listen, the more you listen, the recording are listening back.\n\nHeadphones recommended.  The past isn’t resonating... It’s waking up.",
    "tracks": [
     [
@@ -551,10 +544,6 @@
      "/chemtrails/bstrds"
     ],
     [
-     "Thank You For The Horse",
-     "/chemtrails/sailing-with-a-horse-again"
-    ],
-    [
      "CHEW",
      "/chemtrails/chew"
     ],
@@ -569,10 +558,6 @@
     [
      "Cavallo E Gatto - Insane Gods Left Alive",
      "/chemtrails/cavallo-e-gatto-insane-gods-left-alive"
-    ],
-    [
-     "Night Jammin'",
-     "/chemtrails/recording-9"
     ],
     [
      "Air Plane Cabin",
@@ -657,7 +642,7 @@
    "genre": "Electronic",
    "wash": "#14585f",
    "sc": "https://soundcloud.com/chemtrails/sets/am-radio",
-   "total": "48:54",
+   "total": "1:15:12",
    "desc": "",
    "tracks": [
     [
@@ -691,6 +676,10 @@
     [
      "The Freeze",
      "/chemtrails/the-freeze"
+    ],
+    [
+     "Night Jammin'",
+     "/chemtrails/recording-9"
     ]
    ]
   },

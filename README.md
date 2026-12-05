@@ -18,7 +18,7 @@ Every record is a fragment of a larger story.
 
 ## The site
 
-Static site on Vercel at [chemtrails-music.com](https://www.chemtrails-music.com/). Redesigned 2026-11-01: a title-sequence look (Techniscope letterbox bars, 1960s-70s Italian space-age colour, spaghetti-western dusk, layered parallax). **Audio plays from SoundCloud**: eleven records, each a SoundCloud album, driven by a custom player over SoundCloud's Widget API (Suno's audio CDN went private). Since 2026-11-29 there is no singles shelf: Loose Transmissions is a record like the rest. The records follow the order of the albums on the SoundCloud profile; HOCUS is a SoundCloud album that stays off the site.
+Static site on Vercel at [chemtrails-music.com](https://www.chemtrails-music.com/). Redesigned 2026-11-01: a title-sequence look (Techniscope letterbox bars, 1960s-70s Italian space-age colour, spaghetti-western dusk, layered parallax). **Audio plays from SoundCloud**: twelve records, each a SoundCloud album, driven by a custom player over SoundCloud's Widget API (Suno's audio CDN went private). Since 2026-11-29 there is no singles shelf: Loose Transmissions is a record like the rest. The records follow the order of the albums on the SoundCloud profile; HOCUS is a SoundCloud album that stays off the site.
 
 - `content/records.json` is the content: the records (title, colour, SoundCloud set URL, track list, liner notes). Edit it, then `node build.mjs`
 - `build.mjs` generates `index.html`, `records/<slug>/index.html`, `videos/<slug>/index.html`, `sitemap.xml` and `llms.txt`. Never hand-edit those

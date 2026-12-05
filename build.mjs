@@ -104,7 +104,7 @@ const VIDEOS = [
     title: "Ménage à Bass (Official Music Video)",
     song: "Ménage à Bass",
     by: "Chemtrails",
-    record: "loose-transmissions",
+    record: "the-calico-signal",
     duration: "PT3M10S",
     length: "3:10",
     uploaded: "2026-11-25",
@@ -177,7 +177,8 @@ const VIDEOS = [
     title: "The Signal Came Back (Official Music Video)",
     song: "The Signal Came Back",
     by: "Chemtrails",
-    record: "static-on-highway-101",
+    track: "The Signal Came Back (Tonight)", // as listed in records.json
+    record: "the-calico-signal",
     duration: "PT4M24S",
     length: "4:24",
     uploaded: "2026-12-04",
