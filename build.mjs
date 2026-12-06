@@ -787,7 +787,7 @@ const groupBlock = (g) => `
         </div>
         ${faces(membersOf(g))}
       </article>`;
-const listed = [...people.filter((c) => !c.group), ...groups];
+const listed = [...groups, ...people.filter((c) => !c.group)];
 writePage(BAND_PATH, layout({
   title: `The Band: ${people.filter((c) => !c.group).map((c) => c.name).join(", ")} and ${groups.map((g) => g.name).join(", ")} | Chemtrails`,
   description: `Who sings on Chemtrails records and videos: ${people.filter((c) => !c.group).map((c) => c.name).join(", ")}, and ${groups.map((g) => `${g.name} (${membersOf(g).map((c) => c.name).join(", ")})`).join(", ")}.`,
@@ -801,7 +801,7 @@ writePage(BAND_PATH, layout({
         <h1 class="vp-title">Who's singing.</h1>
         <p class="sec-sub">Every song is a transmission, and somebody has to carry it. These are the voices on the records and in the videos.</p>
       </div>
-      <div class="voices">${people.filter((c) => !c.group).map(soloCard).join("")}${groups.map(groupBlock).join("")}
+      <div class="voices">${groups.map(groupBlock).join("")}${people.filter((c) => !c.group).map(soloCard).join("")}
       </div>
       <p class="band-foot">Every record starts with <a href="${ABOUT_PATH}">The Gamecat</a>, who writes and produces them.</p>
     </section>
