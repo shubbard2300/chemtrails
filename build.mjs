@@ -789,8 +789,8 @@ const groupBlock = (g) => `
       </article>`;
 const listed = [...groups, ...people.filter((c) => !c.group)];
 writePage(BAND_PATH, layout({
-  title: `The Band: ${people.filter((c) => !c.group).map((c) => c.name).join(", ")} and ${groups.map((g) => g.name).join(", ")} | Chemtrails`,
-  description: `Who sings on Chemtrails records and videos: ${people.filter((c) => !c.group).map((c) => c.name).join(", ")}, and ${groups.map((g) => `${g.name} (${membersOf(g).map((c) => c.name).join(", ")})`).join(", ")}.`,
+  title: `The Band: ${groups.map((g) => g.name).join(", ")}, ${people.filter((c) => !c.group).map((c) => c.name).join(", ")} | Chemtrails`,
+  description: `Who sings on Chemtrails records and videos: ${groups.map((g) => `${g.name} (${membersOf(g).map((c) => c.name).join(", ")})`).join(", ")}, ${people.filter((c) => !c.group).map((c) => c.name).join(", ")}.`,
   path: BAND_PATH,
   ogType: "website",
   body: `
