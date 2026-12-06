@@ -644,7 +644,7 @@ const imgOf = (c) => c.img ?? `/assets/cast/${c.slug}.webp`;
 const vidsOf = (o) => o.videos.map((slug) => VIDEOS.find((v) => v.slug === slug) ?? (() => { throw new Error(`cast.json: unknown video ${slug}`); })());
 const heardOn = (o) => {
   const vids = vidsOf(o);
-  return vids.length ? vids.map((v) => `<a href="${v.path}">${esc(v.song)}</a>`).join(", ") : `<a href="/#records">Every record</a>`;
+  return vids.length ? vids.map((v) => `<a href="${v.path}">${esc(v.song)}</a>`).join(", ") : `Songs on the way`;
 };
 const groupOf = (c) => c.group && groups.find((g) => g.slug === c.group);
 const membersOf = (g) => g.members.map((m) => cast.find((c) => c.slug === m));
