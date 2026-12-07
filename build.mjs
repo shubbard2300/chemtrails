@@ -660,9 +660,15 @@ const BAND_PATH = "/band/";
 const people = cast.filter((c) => c.slug !== "the-gamecat");
 const imgOf = (c) => c.img ?? `/assets/cast/${c.slug}.webp`;
 const vidsOf = (o) => o.videos.map((slug) => VIDEOS.find((v) => v.slug === slug) ?? (() => { throw new Error(`cast.json: unknown video ${slug}`); })());
+// `songs` credits a track by its records.json title, linking its record page (for songs without a video yet).
+const songsOf = (o) => (o.songs ?? []).map((t) => {
+  const r = records.find((x) => x.tracks.some(([n]) => n === t)) ?? (() => { throw new Error(`cast.json: unknown song ${t}`); })();
+  return { song: t, path: `/records/${r.slug}/` };
+});
 const heardOn = (o) => {
   const vids = vidsOf(o);
-  return vids.length ? vids.map((v) => `<a href="${v.path}">${esc(v.song)}</a>`).join(", ") : `Songs on the way`;
+  const all = [...vids, ...songsOf(o).filter((s) => !vids.some((v) => v.song === s.song))];
+  return all.length ? all.map((v) => `<a href="${v.path}">${esc(v.song)}</a>`).join(", ") : `Songs on the way`;
 };
 const groupOf = (c) => c.group && groups.find((g) => g.slug === c.group);
 const membersOf = (g) => g.members.map((m) => cast.find((c) => c.slug === m));

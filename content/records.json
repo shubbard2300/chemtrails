@@ -8,9 +8,13 @@
    "genre": "Dance & EDM",
    "wash": "#385d63",
    "sc": "https://soundcloud.com/chemtrails/sets/the-calico-signal",
-   "total": "15:43",
-   "desc": "Chemtrails presents The Calico Signal: Ocra, Tegola and Salvia. Four songs of peak-time rave synths, acid arpeggios and heavy four-on-the-floor, written for the warehouse at 3 a.m. and the drive home after.",
+   "total": "20:55",
+   "desc": "Chemtrails presents The Calico Signal: Ocra, Tegola and Salvia. Five songs of peak-time rave synths, acid arpeggios and heavy four-on-the-floor, written for the warehouse at 3 a.m. and the drive home after.",
    "tracks": [
+    [
+     "Bastion After Dark",
+     "/chemtrails/bastion-after-dark"
+    ],
     [
      "Ménage à Bass",
      "/chemtrails/menage-a-bass",
@@ -275,7 +279,7 @@
    "genre": "Dream-Pop",
    "wash": "#1b2250",
    "sc": "https://soundcloud.com/chemtrails/sets/spanish-for-night-owls",
-   "total": "26:26",
+   "total": "31:59",
    "desc": "Spanish For Night Owls is less a lesson than a seduction.\nIt lives in that strange, beautiful hour when the city softens, the lights blur, and everything starts to feel a little more cinematic.\n\nBuilt on warm Spanish guitar, smoked-out beats, late-night jazz textures, and vocals that drift between intimacy and mystery, the record feels like a whispered conversation on a rooftop at 1:37 a.m. There’s romance here, but it’s not sweet. It’s moodier than that. More knowing. More electric. Like neon on wet pavement, radio static in the distance, and a language you feel before you fully understand it.\n\nThis is music for insomniacs, lovers, smokers, wanderers, and anyone who’s ever learned more from the night than they did during the day.\n\n\"Spanish For Night Owls\" -  doesn’t ask for perfect fluency.\n\nIt asks you to Stay Awake.",
    "tracks": [
     [
@@ -295,8 +299,8 @@
      "/chemtrails/a-love-story"
     ],
     [
-     "Fishing Trip",
-     "/chemtrails/fishing-trip"
+     "Everything We Didn't Say (Instrumental)",
+     "/chemtrails/everything-we-didnt-say-inst"
     ],
     [
      "I Still Reach for the phone",
@@ -306,6 +310,11 @@
      "We Split Last Thursday",
      "/chemtrails/we-split-last-thursday",
      "we-split-last-thursday"
+    ],
+    [
+     "Everything We Didn't Say",
+     "/chemtrails/everything-we-didnt-say",
+     "everything-we-didnt-say"
     ]
    ]
   },
@@ -473,7 +482,7 @@
    "genre": "Ambient",
    "wash": "#8a3c12",
    "sc": "https://soundcloud.com/chemtrails/sets/theres-music-in-dem-darn-hills",
-   "total": "2:37:07",
+   "total": "2:32:37",
    "desc": "Historic field recordings collide with contemporary production—past and present stitched together with a cold, steady hand. This isn’t nostalgia. It’s excavation: degraded voices, distant rooms, damaged tape, and fragments that were never meant to outlive the moment.\n\nEach track lands like evidence—part document, part séance—where modern drums act as a heartbeat beneath something older that won’t stay quiet. You can hear the air in the room, the warble of the reel, the ghost of a sentence cut off mid-thought. Memory becomes texture. Silence becomes threat. The closer you listen, the more you listen, the recording are listening back.\n\nHeadphones recommended.  The past isn’t resonating... It’s waking up.",
    "tracks": [
     [
@@ -523,10 +532,6 @@
     [
      "Mini Breakup",
      "/chemtrails/01-mini-breakup"
-    ],
-    [
-     "A Certain RoadTrip",
-     "/chemtrails/acertainroadtrip"
     ],
     [
      "Longest Road",
