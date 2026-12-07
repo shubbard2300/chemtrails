@@ -609,7 +609,7 @@ a.mp-card:hover .mp-card-t { color: var(--ochre); }
 .cs-block-logo { display: block; color: var(--bone); transition: color 0.2s; }
 .cs-block-logo:hover { color: var(--ochre); }
 .cs-block h2 { margin: 12px 0 18px; font-size: clamp(40px, 6vw, 84px); overflow-wrap: anywhere; }
-.cs-block > .faces { grid-column: 1 / -1; }
+.cs-block > .faces { grid-column: 1 / -1; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); } /* auto-fit: the three fill the row, ~ the solo portraits' width */
 /* faces: portrait links, each underlined in her scarf color */
 .faces { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr)); gap: clamp(16px, 3vw, 28px); }
 .faces a { display: block; color: var(--bone); text-decoration: none; }
