@@ -352,6 +352,13 @@ h2 {
 .ns-copy h2 { margin: 14px 0 18px; font-size: clamp(40px, 5.5vw, 84px); }
 .ns-copy p:not(.kicker) { color: var(--bone-dim); font-size: 17px; max-width: 46ch; }
 @media (max-width: 900px) { .ns-grid { grid-template-columns: 1fr; } }
+.ns-all { text-align: center; margin-top: clamp(40px, 6vw, 72px); }
+.vgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 40px 28px; margin-top: 32px; }
+.vtile { display: block; text-decoration: none; color: inherit; }
+.vtile h2 { margin: 16px 0 6px; font-size: clamp(26px, 2.6vw, 34px); }
+.vtile p { color: var(--bone-dim); font-size: 15px; }
+.vtile .ns-play { width: 64px; height: 64px; font-size: 22px; }
+.vtile:hover img, .vtile:focus-visible img { transform: scale(1.03); filter: none; }
 
 .vmodal {
   width: min(1100px, calc(100vw - 24px)); max-width: none; max-height: calc(100dvh - 24px);
@@ -643,4 +650,4 @@ a.mp-card:hover .mp-card-t { color: var(--ochre); }
 }
 @media (prefers-reduced-motion: reduce) { .faces img, .cs-switch .faces a { transition: none; } }
 /* four nav links overflow a 375px phone by ~30px: Band takes Video's spot (the hero has its own Watch button) */
-@media (max-width: 480px) { .nav-links a[href="/#video"] { display: none; } }
+@media (max-width: 480px) { .nav-links a[href="/videos/"] { display: none; } }

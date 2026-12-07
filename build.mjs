@@ -253,6 +253,7 @@ for (const v of VIDEOS) {
 const VIDEO = VIDEOS[0];
 const YT = { id: VIDEO.yt, channel: YT_CHANNEL };
 const VIDEO_PATH = VIDEO.path;
+const VIDEOS_PATH = "/videos/";
 
 // Catalog and Newest, recomputed every build. Newest is the latest music video (by `uploaded`; a tie goes to the one
 // listed later) or the latest song, whichever came last. A song's date is the day a build first saw its track path,
@@ -403,7 +404,7 @@ function layout({ title, description, path, jsonld, body, home = false, ogType =
   <nav class="nav">
     <a href="/" class="nav-logo">CHEMTRAILS</a>
     <div class="nav-links">
-      <a href="/#video">Video</a>
+      <a href="${VIDEOS_PATH}">Videos</a>
       <a href="/#records">Records</a>
       <a href="/band/">Band</a>
       <a href="/#signal">The Signal</a>
@@ -482,7 +483,7 @@ ${SCENE}
     <div class="hero-foot" aria-hidden="true"><span>${records.length} records · ${total} tracks</span><span>Scroll ↓</span></div>
   </header>
   <main>
-    <section class="section nowshowing" id="video">${VIDEOS.filter((v) => v.card).map((v) => `
+    <section class="section nowshowing" id="video">${[newVideo].map((v) => `
       <div class="ns-grid">
         <button type="button" class="ns-poster" data-video-open="card" data-video="${v.slug}" aria-label="Watch the music video for ${esc(v.song)} (${v.length})">
           <img src="${v.poster}" alt="${esc(v.alt)}" width="1280" height="720" loading="lazy" decoding="async">
@@ -498,6 +499,7 @@ ${SCENE}
           </div>
         </div>
       </div>`).join("")}
+      <p class="ns-all"><a class="btn btn-line" href="${VIDEOS_PATH}">All ${VIDEOS.length} music videos →</a></p>
     </section>
 
     <section class="records" id="records">
@@ -948,6 +950,36 @@ for (const c of cast.filter(hasPage)) {
   }));
 }
 
+// ---------- /videos/: every music video, newest first ----------
+const byNewest = [...VIDEOS].reverse().sort((a, b) => b.uploaded.localeCompare(a.uploaded));
+writePage(VIDEOS_PATH, layout({
+  title: `Music Videos | Chemtrails`,
+  description: `All ${VIDEOS.length} Chemtrails music videos, newest first: ${byNewest.map((v) => v.song).join(", ")}.`,
+  path: VIDEOS_PATH,
+  ogType: "website",
+  body: `
+  <main class="videos-page">
+    <section class="section" id="videos">
+      <div class="sec-head">
+        <p class="kicker">The music videos</p>
+        <h1 class="vp-title">${VIDEOS.length} videos.</h1>
+      </div>
+      <div class="vgrid">${byNewest.map((v) => `
+        <a class="vtile" href="${v.path}">
+          <span class="ns-poster"><img src="${v.poster}" alt="${esc(v.alt)}" width="1280" height="720" loading="lazy" decoding="async"><span class="ns-play" aria-hidden="true">▶</span><span class="ns-time" aria-hidden="true">${v.length}</span></span>
+          <h2>${esc(v.song)}</h2>
+          <p>${esc(v.by === "Chemtrails" ? (v.card || v.meta).replace(/^The music video\. /, "") : v.by)}</p>
+        </a>`).join("")}
+      </div>
+    </section>
+  </main>`,
+  jsonld: { "@context": "https://schema.org", "@graph": [
+    { "@type": "CollectionPage", url: SITE + VIDEOS_PATH, name: "Chemtrails music videos", about: { "@id": BAND_ID },
+      mainEntity: { "@type": "ItemList", itemListElement: byNewest.map((v, i) => ({ "@type": "ListItem", position: i + 1, name: v.title, url: SITE + v.path })) } },
+    crumbs([["Chemtrails", "/"], ["Music Videos", VIDEOS_PATH]]),
+  ] },
+}));
+
 // ---------- sitemap + llms.txt ----------
 const urls = ["/", ABOUT_PATH, ...pages.map((p) => p.path), ...VIDEOS.map((v) => v.path), ...records.map((r) => `/records/${r.slug}/`)];
 writeFileSync(
@@ -974,6 +1006,7 @@ writeFileSync(
 - [Chemtrails home](${SITE}/): the records, the music videos and merch
 - [About](${SITE}/about/): the musician behind Chemtrails
 - [The band](${SITE}${BAND_PATH}): the singers on the records and in the videos
+- [Music videos](${SITE}${VIDEOS_PATH}): every Chemtrails music video, newest first
 ${listed.map((o) => `- [${o.name}](${SITE}${bandHref(o.slug)}): ${o.members ? `a trio under the Chemtrails name, ${membersOf(o).map((c) => `${c.name} (${roleOf(c).toLowerCase()})`).join(", ")}` : o.role.toLowerCase()}`).join("\n")}
 ${VIDEOS.map((v) => `- [${v.song} (official music video${v.by === "Chemtrails" ? "" : ", " + v.by})](${SITE}${v.path}): ${v.llms}, ${v.length}, with credits and links to the song`).join("\n")}
 
