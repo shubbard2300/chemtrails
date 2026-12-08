@@ -715,7 +715,7 @@ const aboutPage = layout({
           <p class="kicker">About</p>
           <h1 class="about-name">The Gamecat</h1>
           <dl class="glance">
-            <dt>Chemtrails is</dt><dd>a synth-rock signal from Earth. This Earth. The one with the rain.</dd>
+            <dt>Chemtrails is</dt><dd>a synth-rock signal from Earth, this Earth, the one with the rain</dd>
             <dt>Sound</dt><dd>dreamy synth rock, cosmic disco, psychedelic pop, vintage science fiction</dd>
             <dt>Catalog</dt><dd>${CATALOG}</dd>
             <dt>Newest</dt><dd>${NEWEST.html}</dd>
