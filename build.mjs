@@ -72,8 +72,8 @@ const VIDEOS = [
     duration: "PT6M20S",
     length: "6:20",
     uploaded: "2026-11-24",
-    desc: "Official music video for \"We Split Last, Thursday\" by Chemtrails (feat. Maren), a synth-rock project from Portland, Oregon. A grieving woman in a flooded far-future village on the Oregon coast sings through a night of rain and fog, two moons over the kitchen sink, until first light.",
-    meta: "Official music video for \"We Split Last, Thursday\" by Chemtrails (feat. Maren), a synth-rock project from Portland, Oregon. Rain, fog and two moons over the kitchen sink, from grief to first light.",
+    desc: "Official music video for \"We Split Last, Thursday\" by Chemtrails (feat. Maren), a synth-rock project from this Earth. A grieving woman in a flooded far-future village on the Oregon coast sings through a night of rain and fog, two moons over the kitchen sink, until first light.",
+    meta: "Official music video for \"We Split Last, Thursday\" by Chemtrails (feat. Maren), a synth-rock project from this Earth. Rain, fog and two moons over the kitchen sink, from grief to first light.",
     llms: "a grieving woman in a flooded far-future Oregon coast village, two moons over the kitchen sink, from grief to first light",
     alt: "A young woman in a black blazer at a stone kitchen sink, two moons over the sea in the window behind her, a still from the music video",
     card: "The music video. A grieving woman in a flooded far-future village on the Oregon coast, two moons over the kitchen sink, from grief to first light.",
@@ -90,8 +90,8 @@ const VIDEOS = [
     duration: "PT4M31S",
     length: "4:31",
     uploaded: "2026-11-07",
-    desc: "Official music video for \"Lesbian Pet Wedding\" by Chemtrails, a synth-rock project from Portland, Oregon. A 1970s home-movie wedding for Olive and Mika, with the band playing the reception.",
-    meta: "Official music video for \"Lesbian Pet Wedding\" by Chemtrails, a synth-rock project from Portland, Oregon. A 1970s home-movie wedding for Olive and Mika.",
+    desc: "Official music video for \"Lesbian Pet Wedding\" by Chemtrails, a synth-rock project from this Earth. A 1970s home-movie wedding for Olive and Mika, with the band playing the reception.",
+    meta: "Official music video for \"Lesbian Pet Wedding\" by Chemtrails, a synth-rock project from this Earth. A 1970s home-movie wedding for Olive and Mika.",
     llms: "a 1970s home-movie wedding for Olive and Mika",
     alt: "Olive the dog and Mika the cat in wedding veils, a still from the music video",
     card: "The music video. A 1970s home-movie wedding for Olive and Mika, with the band playing the reception.",
@@ -108,8 +108,8 @@ const VIDEOS = [
     duration: "PT3M10S",
     length: "3:10",
     uploaded: "2026-11-25",
-    desc: "Official music video for \"Ménage à Bass\" by Chemtrails (feat. Ocra, Tegola & Salvia), a synth-rock project from Portland, Oregon. Three calico cat women drive a 1960s dream car across red dunes, talk their way past a pack of alien cats while the old temples fall, and play a firelit ritual at a desert temple club until it comes down around them.",
-    meta: "Official music video for \"Ménage à Bass\" by Chemtrails (feat. Ocra, Tegola & Salvia), a synth-rock project from Portland, Oregon. Three cat women, a 1960s dream car, alien cats and a desert temple club.",
+    desc: "Official music video for \"Ménage à Bass\" by Chemtrails (feat. Ocra, Tegola & Salvia), a synth-rock project from this Earth. Three calico cat women drive a 1960s dream car across red dunes, talk their way past a pack of alien cats while the old temples fall, and play a firelit ritual at a desert temple club until it comes down around them.",
+    meta: "Official music video for \"Ménage à Bass\" by Chemtrails (feat. Ocra, Tegola & Salvia), a synth-rock project from this Earth. Three cat women, a 1960s dream car, alien cats and a desert temple club.",
     llms: "three calico cat women, a 1960s dream car, alien cats and a firelit desert temple club, in a 1960s Italian sci-fi look",
     alt: "Three calico cat women riding in a cream open-top sports car across red dunes at sunset, one standing with her arms spread wide, a still from the music video",
     card: "The music video. Three calico cat women, a 1960s dream car, a pack of alien cats and a desert temple club that comes down around them.",
@@ -126,7 +126,7 @@ const VIDEOS = [
     duration: "PT2M7S",
     length: "2:07",
     uploaded: "2026-11-28",
-    desc: "Official music video for \"Mirror Girl\" by Chemtrails (feat. Maren), a synth-rock project from Portland, Oregon. Sung in Italian. On a far-future Capri in 1970s colors, Maren meets the girl in the glass: her own face, in negative. They trail each other from a 3 a.m. alley through a citrus glasshouse, a noon market and the seawall at sundown, until the glass gives way and one girl walks home.",
+    desc: "Official music video for \"Mirror Girl\" by Chemtrails (feat. Maren), a synth-rock project from this Earth. Sung in Italian. On a far-future Capri in 1970s colors, Maren meets the girl in the glass: her own face, in negative. They trail each other from a 3 a.m. alley through a citrus glasshouse, a noon market and the seawall at sundown, until the glass gives way and one girl walks home.",
     meta: "Official music video for \"Mirror Girl\" by Chemtrails (feat. Maren), sung in Italian. A far-future Capri in 1970s colors, and a girl who meets her own reflection.",
     llms: "a far-future Capri in 1970s colors, where Maren meets her own reflection in negative, sung in Italian",
     alt: "Two young women with long dark hair, one in a camel jacket and one in slate blue, pressing their palms together through a pane of glass at sunset by the sea, a still from the music video",
@@ -145,7 +145,7 @@ const VIDEOS = [
     duration: "PT6M9S",
     length: "6:09",
     uploaded: "2026-11-29",
-    desc: "Official music video for \"Matchbook Saint\" by Chemtrails (feat. Zora), a synth-rock project from Portland, Oregon. In a New Orleans where magic is real, voodoo priestess and singer Zora Kael works a ritual before her show. At a Mississippi crossroads the Devil, a 1970s revival preacher who is half black panther, offers her a deal: beat his ringer in a guitar battle tonight and her girlfriend Georgia's soul comes back. Lose, and Zora's goes too.",
+    desc: "Official music video for \"Matchbook Saint\" by Chemtrails (feat. Zora), a synth-rock project from this Earth. In a New Orleans where magic is real, voodoo priestess and singer Zora Kael works a ritual before her show. At a Mississippi crossroads the Devil, a 1970s revival preacher who is half black panther, offers her a deal: beat his ringer in a guitar battle tonight and her girlfriend Georgia's soul comes back. Lose, and Zora's goes too.",
     meta: "Official music video for \"Matchbook Saint\" by Chemtrails (feat. Zora). A voodoo singer, a panther-devil preacher, a crossroads deal and a guitar battle for a soul in a magic New Orleans.",
     llms: "a voodoo singer in a magic New Orleans, a crossroads deal with a panther-devil preacher, and a guitar battle for her girlfriend's soul",
     alt: "A voodoo priestess in a top hat and a man in a white suit and hat playing electric guitars against each other on a spotlit ballroom stage, a crowd in the foreground, a still from the music video",
@@ -163,7 +163,7 @@ const VIDEOS = [
     duration: "PT4M50S",
     length: "4:50",
     uploaded: "2026-11-29",
-    desc: "Official music video for \"Joaquin's March\" by Chemtrails (feat. Zora), a synth-rock project from Portland, Oregon. Zora Kael leaves town in a 1970 Camaro with Joaquin riding shotgun: a black cat in a hit man's suit who has been hunting the men this town protected for longer than the town has existed. One stop at a time they cross names off, with a tired FBI handler one town behind, until there is nowhere left to drive but over the edge.",
+    desc: "Official music video for \"Joaquin's March\" by Chemtrails (feat. Zora), a synth-rock project from this Earth. Zora Kael leaves town in a 1970 Camaro with Joaquin riding shotgun: a black cat in a hit man's suit who has been hunting the men this town protected for longer than the town has existed. One stop at a time they cross names off, with a tired FBI handler one town behind, until there is nowhere left to drive but over the edge.",
     meta: "Official music video for \"Joaquin's March\" by Chemtrails (feat. Zora). A 1970s getaway: a singer, a hit-man cat in a black suit, a Camaro and a quarry edge.",
     llms: "a 1970s getaway with Zora and Joaquin, a black cat in a hit man's suit, in a Camaro with an FBI handler one town behind",
     alt: "A black cat in a black suit with a brass tag on his collar sitting in the passenger seat of a car at night, orange streetlight on his face, looking into the camera, a still from the music video",
@@ -182,7 +182,7 @@ const VIDEOS = [
     duration: "PT4M24S",
     length: "4:24",
     uploaded: "2026-12-04",
-    desc: "Official music video for \"The Signal Came Back\" by Chemtrails, presented as The Calico Signal, a synth-rock project from Portland, Oregon. Ocra, Tegola and Salvia leave the desert garage under twin moons, find the old signal on the radio, and ride it out along a copper road over a glowing void until it lifts their car off the beam and sets it down at a brutalist temple, where they play it back to a crowd that has been waiting for it.",
+    desc: "Official music video for \"The Signal Came Back\" by Chemtrails, presented as The Calico Signal, a synth-rock project from this Earth. Ocra, Tegola and Salvia leave the desert garage under twin moons, find the old signal on the radio, and ride it out along a copper road over a glowing void until it lifts their car off the beam and sets it down at a brutalist temple, where they play it back to a crowd that has been waiting for it.",
     meta: "Official music video for \"The Signal Came Back\" by Chemtrails, presented as The Calico Signal. Three calico cat women, a cream roadster, a copper road over a glowing void and a temple crowd.",
     llms: "The Calico Signal riding an old radio signal along a copper road over a glowing void, under twin moons and an aurora, to a brutalist temple show",
     alt: "Three calico cat women in scarves riding in a cream open-top sports car head-on along a glowing copper road at night, an aurora and a moon behind them, a still from the music video",
@@ -200,7 +200,7 @@ const VIDEOS = [
     duration: "PT3M54S",
     length: "3:54",
     uploaded: "2026-12-06",
-    desc: "Official music video for \"Velvet Reverberations\" by Chemtrails, a synth-rock project from Portland, Oregon, sung by Amina Reed. Amina's old pickup quits on a desert two-lane after the show. Leaning on the fender in the passing headlights, she plays the day back: glitter in her truck-stop coffee, the drive west with someone riding shotgun, an outdoor stage with three cat-eared silhouettes behind the scrim, and a 1947 flying saucer over the ridge that only she looks up at. Then the last headlights don't pass.",
+    desc: "Official music video for \"Velvet Reverberations\" by Chemtrails, a synth-rock project from this Earth, sung by Amina Reed. Amina's old pickup quits on a desert two-lane after the show. Leaning on the fender in the passing headlights, she plays the day back: glitter in her truck-stop coffee, the drive west with someone riding shotgun, an outdoor stage with three cat-eared silhouettes behind the scrim, and a 1947 flying saucer over the ridge that only she looks up at. Then the last headlights don't pass.",
     meta: "Official music video for \"Velvet Reverberations\" by Chemtrails, sung by Amina Reed. A broken-down pickup, a desert stage, three silhouettes behind the scrim and a 1947 flying saucer only she sees.",
     llms: "Amina Reed's broken-down pickup, a desert stage with three cat-eared silhouettes behind the scrim, and a 1947 flying saucer only she looks up at",
     alt: "A huge riveted 1947-style flying saucer hanging low in a red sky over Joshua trees and a small lit outdoor stage, a crowd in silhouette in the foreground, a still from the music video",
@@ -218,7 +218,7 @@ const VIDEOS = [
     duration: "PT4M49S",
     length: "4:49",
     uploaded: "2026-12-06",
-    desc: "Official music video for \"Everything We Didn't Say\" by Chemtrails, a synth-rock project from Portland, Oregon, sung by Vesper. Sunset Boulevard, 1978: a slow dance under the mirror ball, smoke curling through the lights, and everyone told to keep dancing. His lover gets out. Vesper doesn't. Now he's a ghost who walks past the empty lot where the club stood and watches the man he loved, silver-haired now, slow-dance with his husband by the sea. At dawn he drives the rainbow Firebird up the Big Sur coast with the suede jacket on the passenger seat: the drive they never took.",
+    desc: "Official music video for \"Everything We Didn't Say\" by Chemtrails, a synth-rock project from this Earth, sung by Vesper. Sunset Boulevard, 1978: a slow dance under the mirror ball, smoke curling through the lights, and everyone told to keep dancing. His lover gets out. Vesper doesn't. Now he's a ghost who walks past the empty lot where the club stood and watches the man he loved, silver-haired now, slow-dance with his husband by the sea. At dawn he drives the rainbow Firebird up the Big Sur coast with the suede jacket on the passenger seat: the drive they never took.",
     meta: "Official music video for \"Everything We Didn't Say\" by Chemtrails, sung by Vesper. A 1978 disco fire, a ghost who kept dancing and the Big Sur drive he never got to take.",
     llms: "Vesper's 1978 Sunset Strip disco fire, the empty lot where the club stood, and the rainbow Firebird up the Big Sur coast at dawn with his lover's jacket on the passenger seat",
     alt: "Vesper, a young man with wavy auburn hair in a slate-blue shirt, paisley tie and cream suspenders, singing on a beach at dawn beside a rainbow-painted 1970s Firebird, sea cliffs and pink sky behind him, a still from the music video",
@@ -469,7 +469,7 @@ const homeBody = `
   <header class="hero" id="top">
 ${SCENE}
     <div class="hero-copy" style="--d:-.12">
-      <p class="hero-kicker">Portland, Oregon · Synth-rock</p>
+      <p class="hero-kicker">Earth, this one · Synth-rock</p>
       <h1 class="hero-title"><span>Chem</span><span>trails</span></h1>
       <div class="hero-row">
         <p class="hero-line">Imagining the future that the past thought it was going to become.</p>
@@ -554,8 +554,8 @@ ${records.map((r, i) => recPanel(r, i)).join("\n")}
   </main>`;
 
 const home = layout({
-  title: "Chemtrails: Synth-Rock Band from Portland, Oregon",
-  description: `Chemtrails is a synth-rock band from Portland, Oregon. Watch the music video, stream ${records.length} records, and shop the merch.`,
+  title: "Chemtrails: Synth-Rock Band from Earth (This One)",
+  description: `Chemtrails is a synth-rock band from Earth. This Earth. Watch the music video, stream ${records.length} records, and shop the merch.`,
   path: "/",
   home: true,
   modal: true,
@@ -567,7 +567,7 @@ const home = layout({
       {
         ...artist,
         alternateName: ["Chemtrails band", "Chemtrails Music"],
-        disambiguatingDescription: "A synth-rock music project from Portland, Oregon. Not related to the chemtrail conspiracy theory.",
+        disambiguatingDescription: "A synth-rock signal from Earth. This Earth. The one with the rain. Not related to the chemtrail conspiracy theory.",
         image: `${SITE}/assets/avatar.jpeg`,
         logo: `${SITE}/assets/logo.jpeg`,
         description: "A retro-futuristic synth-rock project exploring the strange space between memory, technology, desire, and the unknown. Dreamy synth rock, cosmic disco, psychedelic pop, and vintage science fiction from the Pacific Northwest.",
@@ -703,7 +703,7 @@ const faces = (list, current) => `<ul class="faces">${list.map((c) => `
 // ---------- about page: The Gamecat, then a way into the band (2026-12-01; voices moved to /band/ 2026-12-04) ----------
 const aboutPage = layout({
   title: "About Chemtrails: The Gamecat and the Band",
-  description: "The musician behind Chemtrails, a synth-rock project from Portland, Oregon, and the band on the records: Zora Kael, Maren and The Calico Signal.",
+  description: "The musician behind Chemtrails, a synth-rock project from this Earth, and the band on the records: Zora Kael, Maren and The Calico Signal.",
   path: ABOUT_PATH,
   ogType: "website",
   body: `
@@ -715,7 +715,7 @@ const aboutPage = layout({
           <p class="kicker">About</p>
           <h1 class="about-name">The Gamecat</h1>
           <dl class="glance">
-            <dt>Chemtrails is</dt><dd>a synth-rock music project from Portland, Oregon</dd>
+            <dt>Chemtrails is</dt><dd>a synth-rock signal from Earth. This Earth. The one with the rain.</dd>
             <dt>Sound</dt><dd>dreamy synth rock, cosmic disco, psychedelic pop, vintage science fiction</dd>
             <dt>Catalog</dt><dd>${CATALOG}</dd>
             <dt>Newest</dt><dd>${NEWEST.html}</dd>
@@ -992,12 +992,12 @@ writeFileSync(
   join(ROOT, "llms.txt"),
   `# Chemtrails
 
-> Chemtrails is a retro-futuristic synth-rock music project from Portland, Oregon, exploring the strange space between memory, technology, desire, and the unknown. The music blends dreamy synth rock, cosmic disco, psychedelic pop, and vintage science fiction. It is not related to the chemtrail conspiracy theory.
+> Chemtrails is a retro-futuristic synth-rock signal from Earth. This Earth. The one with the rain. It explores the strange space between memory, technology, desire, and the unknown. The music blends dreamy synth rock, cosmic disco, psychedelic pop, and vintage science fiction. It is not related to the chemtrail conspiracy theory.
 
 ## Key facts
 
 - Genre: synth-rock, cosmic disco, psychedelic pop, ambient
-- Based in: Portland, Oregon, United States
+- Based in: Earth (this one)
 - Catalog: ${CATALOG}, streamable on SoundCloud and YouTube
 - Newest: ${NEWEST.text}
 
