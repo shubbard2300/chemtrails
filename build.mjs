@@ -590,8 +590,8 @@ ${records.map((r, i) => recPanel(r, i)).join("\n")}
   </main>`;
 
 const home = layout({
-  title: "Chemtrails: Synth-Rock Band from Earth (This One)",
-  description: `Chemtrails is a synth-rock band from Earth. This Earth. Watch the music video, stream ${records.length} records, and shop the merch.`,
+  title: "Chemtrails: Portland Synth Rock from Earth (This One)",
+  description: `Chemtrails is a synth-rock band from Earth. This Earth. Portland, Oregon, specifically. Watch the music videos, stream ${records.length} records, and shop the merch.`,
   path: "/",
   home: true,
   modal: true,
@@ -624,7 +624,7 @@ records.forEach((r, i) => {
     .join("");
   const desc = (blurb(r.desc) || `${r.title}, ${r.tracks.length} tracks by Chemtrails. Stream it on SoundCloud.`).slice(0, 158);
   const page = layout({
-    title: `${r.title} — Chemtrails (${r.tracks.length} tracks)`,
+    title: `${r.title} — Chemtrails, Portland Synth Rock (${r.tracks.length} tracks)`,
     description: desc,
     path: `/records/${r.slug}/`,
     modal: VIDEOS.some((v) => v.record === r.slug),
@@ -697,7 +697,7 @@ const videoPages = VIDEOS.map((v) => {
     </section>
   </main>`;
   const html = layout({
-    title: `${v.title} | Chemtrails`,
+    title: v.by === "Chemtrails" ? `${v.song} Music Video | Chemtrails, Portland Synth Rock` : `${v.title} | Chemtrails`,
     description: v.meta,
     path: v.path,
     ogType: "video.other",
@@ -739,7 +739,7 @@ const faces = (list, current) => `<ul class="faces">${list.map((c) => `
 // ---------- about page: The Gamecat, then a way into the band (2026-12-01; voices moved to /band/ 2026-12-04) ----------
 const aboutPage = layout({
   title: "About Chemtrails: The Gamecat and the Band",
-  description: "The musician behind Chemtrails, a synth-rock project from this Earth, and the band on the records: Zora Kael, Maren and The Calico Signal.",
+  description: "The musician behind Chemtrails, a synth-rock project from this Earth (Portland, Oregon, specifically), and the band on the records: Zora Kael, Maren and The Calico Signal.",
   path: ABOUT_PATH,
   ogType: "website",
   body: `
@@ -989,7 +989,7 @@ for (const c of cast.filter(hasPage)) {
 // ---------- /videos/: every music video, newest first ----------
 const byNewest = [...VIDEOS].reverse().sort((a, b) => b.uploaded.localeCompare(a.uploaded));
 writePage(VIDEOS_PATH, layout({
-  title: `Music Videos | Chemtrails`,
+  title: `Music Videos | Chemtrails, Portland Synth Rock`,
   description: `All ${VIDEOS.length} Chemtrails music videos, newest first: ${byNewest.map((v) => v.song).join(", ")}.`,
   path: VIDEOS_PATH,
   ogType: "website",
@@ -1033,7 +1033,7 @@ writeFileSync(
 ## Key facts
 
 - Genre: synth-rock, cosmic disco, psychedelic pop, ambient
-- Based in: Earth (this one)
+- Based in: Earth (this one); Portland, Oregon
 - Catalog: ${CATALOG}, streamable on SoundCloud and YouTube
 - Newest: ${NEWEST.text}
 
