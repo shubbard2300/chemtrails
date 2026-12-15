@@ -430,7 +430,7 @@
    "genre": "Dream-Pop",
    "wash": "#1f3a26",
    "sc": "https://soundcloud.com/chemtrails/sets/rain-shadow-transmissions",
-   "total": "48:07",
+   "total": "51:04",
    "desc": "Tracing the fog-drenched highways and coastal static of the Pacific Northwest, Chemtrails blends analog synth textures, slow-burning electronic pulses, and melancholic dream-pop melodies. The album captures the quiet tension between towering evergreens, heavy marine layers, and late-night radio transmissions.",
    "tracks": [
     [
@@ -455,15 +455,18 @@
     ],
     [
      "If You See Stairs In The Woods... Do Not Ascend",
-     "/chemtrails/if-you-see-stairs-in-the-woods-do-not-ascend-28"
+     "/chemtrails/if-you-see-stairs-in-the-woods-do-not-ascend",
+     "if-you-see-stairs"
     ],
     [
      "This House Grows",
-     "/chemtrails/this-house-grows-60"
+     "/chemtrails/this-house-grows",
+     "this-house-grows"
     ],
     [
-     "Fourteen Foot Man",
-     "/chemtrails/fourteen-foot-man-23"
+     "No Entry Found",
+     "/chemtrails/no-entry-found",
+     "no-entry-found"
     ],
     [
      "Don't Look Back Tonight",
@@ -471,7 +474,8 @@
     ],
     [
      "Foghorn Stethoscope",
-     "/chemtrails/foghorn-stethoscope-22"
+     "/chemtrails/foghorn-stethoscope",
+     "foghorn-stethoscope"
     ],
     [
      "DEMI",
