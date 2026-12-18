@@ -430,7 +430,7 @@
    "genre": "Dream-Pop",
    "wash": "#1f3a26",
    "sc": "https://soundcloud.com/chemtrails/sets/rain-shadow-transmissions",
-   "total": "51:04",
+   "total": "53:10",
    "desc": "Tracing the fog-drenched highways and coastal static of the Pacific Northwest, Chemtrails blends analog synth textures, slow-burning electronic pulses, and melancholic dream-pop melodies. The album captures the quiet tension between towering evergreens, heavy marine layers, and late-night radio transmissions.",
    "tracks": [
     [
@@ -479,8 +479,9 @@
      "foghorn-stethoscope"
     ],
     [
-     "DEMI",
-     "/chemtrails/dami-signal-through-the-static"
+     "Signal Through the Static",
+     "/chemtrails/signal-through-the-static",
+     "signal-through-the-static"
     ]
    ]
   },
