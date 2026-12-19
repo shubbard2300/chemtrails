@@ -242,6 +242,22 @@ h2 {
   border: 6px solid var(--bone); box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55);
   transform: translate3d(0, calc(var(--p, 0) * -34px), 0) rotate(calc(var(--p, 0) * 1.6deg));
 }
+/* a cover with a back (records.json `back`): hover flips it on a mouse; tap, click or Enter toggles aria-pressed */
+.rec-flip { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; perspective: 1400px;
+  transform: translate3d(0, calc(var(--p, 0) * -34px), 0) rotate(calc(var(--p, 0) * 1.6deg)); }
+.rec-flip:focus-visible { outline: 2px solid var(--bone); outline-offset: 6px; }
+.rec-flip-in { display: block; position: relative; transform-style: preserve-3d; transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.rec-poster .rec-flip img { transform: none; backface-visibility: hidden; }
+.rec-poster .rec-flip .rec-back { position: absolute; inset: 0; transform: rotateY(180deg); }
+.rec-flip[aria-pressed="true"] .rec-flip-in { transform: rotateY(180deg); }
+@media (hover: hover) { .rec-flip:hover .rec-flip-in { transform: rotateY(180deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .rec-flip { transform: none; }
+  .rec-flip-in, .rec-flip[aria-pressed="true"] .rec-flip-in, .rec-flip:hover .rec-flip-in { transform: none; }
+  .rec-poster .rec-flip .rec-back { transform: none; opacity: 0; transition: opacity 0.4s; }
+  .rec-flip[aria-pressed="true"] .rec-back { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) and (hover: hover) { .rec-flip:hover .rec-back { opacity: 1; } }
 .rec-no {
   position: absolute; left: -10px; bottom: -14px; padding: 8px 12px 6px;
   background: var(--ochre); color: var(--ink);

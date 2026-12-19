@@ -327,4 +327,9 @@
     };
     new IntersectionObserver((es, io) => { if (es[0].isIntersecting) { io.disconnect(); loadPayPal(); } }, { rootMargin: "800px" }).observe($("#paypal-container-W5HUHU7FYFXY8"));
   }
+  // Flip covers (records with a back): click, tap or Enter toggles; CSS does the turn.
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest(".rec-flip");
+    if (b) b.setAttribute("aria-pressed", String(b.getAttribute("aria-pressed") !== "true"));
+  });
 })();

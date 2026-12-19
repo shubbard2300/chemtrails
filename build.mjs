@@ -54,6 +54,14 @@ const scTrack = (p) => `https://soundcloud.com${p}`;
 const SHARE_ICON = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const shareBtn = (title, url, cls = "") => `<button type="button" class="share${cls}" data-share="${esc(url)}" data-title="${esc(title)}" aria-label="Share ${esc(title)}" title="Share">${SHARE_ICON}</button>`;
 // A track may carry its own cover as a 3rd item: assets/tracks/<art>.webp (480px), shown in the player and on its video page.
+// Record art carries a content hash so a swapped cover shows at once despite the 7-day /assets cache.
+const recArt = (slug, sfx = "") => `/assets/records/${slug}${sfx}.webp?v=${hash(`assets/records/${slug}${sfx}.webp`)}`;
+// A record with `back: true` (and <slug>-back[-thumb].webp) gets a cover that flips: hover, tap or Enter.
+const posterImg = (slug, sfx, attrs) => `<img src="${recArt(slug, sfx + "-thumb")}" srcset="${recArt(slug, sfx + "-thumb")} 480w, ${recArt(slug, sfx)} 1200w" sizes="(max-width: 900px) 80vw, 440px" width="480" height="480" ${attrs} decoding="async">`;
+const poster = (r, attrs) => !r.back ? posterImg(r.slug, "", attrs) : `<button type="button" class="rec-flip" aria-pressed="false" aria-label="Flip the ${esc(r.title)} cover to show its hidden message"><span class="rec-flip-in">
+        ${posterImg(r.slug, "", attrs)}
+        ${posterImg(r.slug, "-back", `class="rec-back" alt="The back of the cover: the hidden Morse message, lit up" loading="lazy"`)}
+      </span></button>`;
 const trackArt = (art) => art && `/assets/tracks/${art}.webp?v=${hash(`assets/tracks/${art}.webp`)}`;
 const total = records.reduce((n, r) => n + r.tracks.length, 0);
 
@@ -353,12 +361,12 @@ function recPanel(r, i, page = false) {
     : blurb(r.desc) && `<p>${esc(blurb(r.desc))}</p>`;
   const title = page ? `<h1 class="rec-title">${esc(r.title)}</h1>` : `<h3 class="rec-title"><a href="/records/${r.slug}/">${esc(r.title)}</a></h3>`;
   return `
-<article class="rec${flip}${page ? " rec--page" : ""}" id="${r.slug}" data-rec="${r.slug}" data-sc="${esc(r.sc)}" data-title="${esc(r.title)}" data-art="/assets/records/${r.slug}-thumb.webp" style="--wash:${r.wash}">
-  <div class="rec-bg" style="background-image:url(/assets/records/${r.slug}-wash.webp)" aria-hidden="true"></div>
+<article class="rec${flip}${page ? " rec--page" : ""}" id="${r.slug}" data-rec="${r.slug}" data-sc="${esc(r.sc)}" data-title="${esc(r.title)}" data-art="${recArt(r.slug, "-thumb")}" style="--wash:${r.wash}">
+  <div class="rec-bg" style="background-image:url(${recArt(r.slug, "-wash")})" aria-hidden="true"></div>
   <div class="rec-ghost" aria-hidden="true">${esc(r.title)}</div>
   <div class="rec-inner">
     <div class="rec-poster">
-      <img src="/assets/records/${r.slug}-thumb.webp" srcset="/assets/records/${r.slug}-thumb.webp 480w, /assets/records/${r.slug}.webp 1200w" sizes="(max-width: 900px) 80vw, 440px" width="480" height="480" alt="${esc(r.title)} album cover art by Chemtrails"${page ? ' fetchpriority="high"' : i > 0 ? ' loading="lazy"' : ""} decoding="async">
+      ${poster(r, `alt="${esc(r.title)} album cover art by Chemtrails"${page ? ' fetchpriority="high"' : i > 0 ? ' loading="lazy"' : ""}`)}
       <span class="rec-no">No.&nbsp;${ROMAN[i]}</span>
     </div>
     <div class="rec-body">
@@ -620,7 +628,7 @@ writeFileSync(join(ROOT, "index.html"), home);
 // ---------- record pages ----------
 records.forEach((r, i) => {
   const others = records
-    .map((o, k) => (k === i ? "" : `<a href="/records/${o.slug}/"><img src="/assets/records/${o.slug}-thumb.webp" alt="" width="480" height="480" loading="lazy" decoding="async"><span>${esc(o.title)}</span></a>`))
+    .map((o, k) => (k === i ? "" : `<a href="/records/${o.slug}/"><img src="${recArt(o.slug, "-thumb")}" alt="" width="480" height="480" loading="lazy" decoding="async"><span>${esc(o.title)}</span></a>`))
     .join("");
   const desc = (blurb(r.desc) || `${r.title}, ${r.tracks.length} tracks by Chemtrails. Stream it on SoundCloud.`).slice(0, 158);
   const page = layout({
