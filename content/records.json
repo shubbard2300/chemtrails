@@ -430,9 +430,14 @@
    "genre": "Dream-Pop",
    "wash": "#1f3a26",
    "sc": "https://soundcloud.com/chemtrails/sets/rain-shadow-transmissions",
-   "total": "53:10",
+   "total": "57:41",
    "desc": "Tracing the fog-drenched highways and coastal static of the Pacific Northwest, Chemtrails blends analog synth textures, slow-burning electronic pulses, and melancholic dream-pop melodies. The album captures the quiet tension between towering evergreens, heavy marine layers, and late-night radio transmissions.",
    "tracks": [
+    [
+     "The Sea in the Hall",
+     "/chemtrails/the-sea-in-the-hall",
+     "the-sea-in-the-hall"
+    ],
     [
      "Past The Line",
      "/chemtrails/past-the-line",
